@@ -70,8 +70,8 @@ const ContactPage = () => {
 
               <div className="space-y-6">
                 {[
-                  { icon: MapPin, label: 'Address',  value: '55 Main Street, New York, NY 10001', href: 'https://maps.google.com', external: true },
-                  { icon: Phone,  label: 'Phone',    value: '+1 (212) 555-0199', href: 'tel:+12125550199' },
+                  { icon: MapPin, label: 'Address',  value: 'KRISHNAMANDIR PATAN, KATHMANDU', href: 'https://maps.google.com', external: true },
+                  { icon: Phone,  label: 'Phone',    value: '+977 01-5522334', href: 'tel:+97715522334' },
                   { icon: Mail,   label: 'Email',    value: 'hello@lcoffee.com', href: 'mailto:hello@lcoffee.com' },
                 ].map(({ icon: Icon, label, value, href, external }, i) => (
                   <motion.div

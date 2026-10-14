@@ -469,7 +469,7 @@ export const historyTimeline = [
     year: '2026',
     date: 'Present Day',
     title: 'The Himalayan Chapter & Global Community',
-    description: 'Continuing the craft from Kathmandu to New York, roasting small-batch specialty beans with an unwavering commitment to warmth, community, and perfection in every cup.',
+    description: 'Continuing the craft from Krishnamandir Patan, Kathmandu, roasting small-batch specialty beans with an unwavering commitment to warmth, community, and perfection in every cup.',
     image: 'https://images.unsplash.com/photo-1559056199-641a0ac8b55e?w=700&q=80&auto=format&fit=crop',
     highlight: 'Crafting the next generation of specialty coffee',
   },

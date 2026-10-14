@@ -131,11 +131,11 @@ const FAQPage = () => {
                 <span>CONTACT US</span>
               </Link>
               <a
-                href="tel:+12125550199"
+                href="tel:+97715522334"
                 className="inline-flex items-center gap-2 px-6 py-3 border border-[#2A2A2A] text-[#F5F1E8] font-jakarta font-semibold text-[10px] tracking-widest uppercase hover:border-[#C5A880] hover:text-[#C5A880] transition-colors"
               >
                 <Phone size={13} />
-                <span>+1 (212) 555-0199</span>
+                <span>+977 01-5522334</span>
               </a>
             </div>
           </div>

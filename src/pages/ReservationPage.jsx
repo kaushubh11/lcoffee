@@ -223,7 +223,7 @@ const ReservationPage = () => {
                           name="phone"
                           value={formData.phone}
                           onChange={handleChange}
-                          placeholder="+1 (555) 234-5678"
+                          placeholder="+977 98XXXXXXXX"
                           className={`w-full bg-[#121212] border ${errors.phone ? 'border-red-500' : 'border-[#2A2A2A]'} text-[#F5F1E8] px-4 py-3 text-sm focus:border-[#C5A880] focus:outline-none transition-colors`}
                         />
                         {errors.phone && <p className="text-red-400 text-xs mt-1 font-jakarta">{errors.phone}</p>}
@@ -377,7 +377,7 @@ const ReservationPage = () => {
                     <div>
                       <p className="font-jakarta text-[#F5F1E8] text-xs font-semibold uppercase">Location</p>
                       <p className="font-jakarta text-[#A5A5A5] text-sm font-light mt-0.5">
-                        55 Main Street, New York, NY 10001
+                        KRISHNAMANDIR PATAN, KATHMANDU
                       </p>
                     </div>
                   </li>
@@ -394,8 +394,8 @@ const ReservationPage = () => {
                     <Phone size={16} className="text-[#C5A880] shrink-0 mt-0.5" />
                     <div>
                       <p className="font-jakarta text-[#F5F1E8] text-xs font-semibold uppercase">Phone Number</p>
-                      <a href="tel:+12125550199" className="font-jakarta text-[#A5A5A5] hover:text-[#C5A880] text-sm font-light mt-0.5 transition-colors">
-                        +1 (212) 555-0199
+                      <a href="tel:+97715522334" className="font-jakarta text-[#A5A5A5] hover:text-[#C5A880] text-sm font-light mt-0.5 transition-colors">
+                        +977 01-5522334
                       </a>
                     </div>
                   </li>

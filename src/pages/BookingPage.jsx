@@ -129,7 +129,7 @@ const BookingPage = () => {
               <div>
                 <label htmlFor="phone" className={labelClass}>Phone Number <span className="text-[#A5A5A5] normal-case">(optional)</span></label>
                 <input id="phone" name="phone" type="tel" autoComplete="tel"
-                  value={form.phone} onChange={handleChange} placeholder="+1 (212) 555-0000" className={inputClass('phone')} />
+                  value={form.phone} onChange={handleChange} placeholder="+977 98XXXXXXXX" className={inputClass('phone')} />
               </div>
 
               {/* Date + Time + Guests */}

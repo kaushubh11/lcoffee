@@ -79,15 +79,15 @@ const Footer = () => (
                 className="flex gap-3 group focus-visible:outline-none" aria-label="View our location on Google Maps">
                 <MapPin size={15} className="text-[#C5A880] flex-shrink-0 mt-0.5" aria-hidden="true" />
                 <span className="font-jakarta font-light text-[#A5A5A5] text-sm leading-snug group-hover:text-[#F5F1E8] transition-colors duration-200">
-                  55 Main Street, New York, NY 10001
+                  KRISHNAMANDIR PATAN, KATHMANDU
                 </span>
               </a>
             </li>
             <li>
-              <a href="tel:+12125550199" className="flex gap-3 group focus-visible:outline-none" aria-label="Call us">
+              <a href="tel:+97715522334" className="flex gap-3 group focus-visible:outline-none" aria-label="Call us">
                 <Phone size={15} className="text-[#C5A880] flex-shrink-0 mt-0.5" aria-hidden="true" />
                 <span className="font-jakarta font-light text-[#A5A5A5] text-sm group-hover:text-[#F5F1E8] transition-colors duration-200">
-                  +1 (212) 555-0199
+                  +977 01-5522334
                 </span>
               </a>
             </li>
