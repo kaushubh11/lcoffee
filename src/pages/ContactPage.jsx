@@ -1,7 +1,10 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { MapPin, Phone, Mail, Send, Check } from 'lucide-react';
 import PageHero from '../components/PageHero';
+import Field, { focusFirstError } from '../components/Field';
+import { api } from '../lib/api';
+import { hoursSummary } from '../../shared/booking';
 import { fadeUp, viewport } from '../utils/animations';
 
 // Simple email regex — good enough for client-side hint, not a security check
@@ -13,6 +16,9 @@ const ContactPage = () => {
   const [form,    setForm]    = useState(INITIAL);
   const [errors,  setErrors]  = useState({});
   const [success, setSuccess] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [formError, setFormError] = useState('');
+  const formRef = useRef(null);
 
   const validate = () => {
     const e = {};
@@ -31,23 +37,23 @@ const ContactPage = () => {
     if (errors[name]) setErrors(err => ({ ...err, [name]: undefined }));
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     const e2 = validate();
-    if (Object.keys(e2).length) { setErrors(e2); return; }
-    setSuccess(true);
-    setForm(INITIAL);
+    setFormError('');
+    if (Object.keys(e2).length) { setErrors(e2); focusFirstError(formRef.current); return; }
+    setSending(true);
+    try {
+      await api('/messages', { method: 'POST', body: form });
+      setSuccess(true);
+      setForm(INITIAL);
+    } catch (err) {
+      if (err.errors) { setErrors(err.errors); focusFirstError(formRef.current); }
+      else setFormError(`${err.message} You can also email hello@lcoffee.com.`);
+    } finally {
+      setSending(false);
+    }
   };
-
-  const inputClass = (field) => `
-    w-full bg-[#202020] border px-4 py-3 text-[#F5F1E8] font-jakarta text-sm
-    placeholder:text-[#A5A5A5]/50 outline-none
-    transition-colors duration-200
-    focus:border-[#C5A880]
-    ${errors[field] ? 'border-red-500/60' : 'border-[#2A2A2A]'}
-  `;
-
-  const labelClass = 'block font-jakarta font-medium text-[#F5F1E8]/80 text-xs tracking-[0.1em] uppercase mb-2';
 
   return (
     <>
@@ -100,11 +106,7 @@ const ContactPage = () => {
               <motion.div variants={fadeUp(0.35)} initial="hidden" whileInView="visible" viewport={viewport}
                 className="mt-10 p-6 border border-[#2A2A2A] bg-[#181818]">
                 <h3 className="font-playfair font-semibold text-[#F5F1E8] text-base mb-4">Opening Hours</h3>
-                {[
-                  ['Monday – Friday', '08:00 AM – 08:00 PM'],
-                  ['Saturday',        '09:00 AM – 09:00 PM'],
-                  ['Sunday',          '09:00 AM – 06:00 PM'],
-                ].map(([day, time]) => (
+                {hoursSummary().map(({ days: day, time }) => (
                   <div key={day} className="flex justify-between py-2 border-b border-[#2A2A2A] last:border-b-0">
                     <span className="font-jakarta text-[#A5A5A5] text-xs">{day}</span>
                     <span className="font-jakarta font-medium text-[#F5F1E8] text-xs">{time}</span>
@@ -116,7 +118,7 @@ const ContactPage = () => {
             {/* Right: Form */}
             <motion.div variants={fadeUp(0.1)} initial="hidden" whileInView="visible" viewport={viewport}>
               {success ? (
-                <div className="flex flex-col items-center justify-center h-full py-16 text-center border border-[#2A2A2A] bg-[#181818] px-8">
+                <div role="status" className="flex flex-col items-center justify-center h-full py-16 text-center border border-[#2A2A2A] bg-[#181818] px-8">
                   <div className="w-14 h-14 flex items-center justify-center border border-[#C5A880] text-[#C5A880] mb-5">
                     <Check size={24} aria-hidden="true" />
                   </div>
@@ -131,46 +133,22 @@ const ContactPage = () => {
                   </button>
                 </div>
               ) : (
-                <form onSubmit={handleSubmit} noValidate aria-label="Contact form" className="space-y-5">
+                <form ref={formRef} onSubmit={handleSubmit} noValidate aria-label="Contact form" className="space-y-5">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                    <div>
-                      <label htmlFor="name" className={labelClass}>Name</label>
-                      <input id="name" name="name" type="text" autoComplete="name"
-                        value={form.name} onChange={handleChange}
-                        placeholder="Your full name" className={inputClass('name')} />
-                      {errors.name && <p className="text-red-400 text-[11px] mt-1 font-jakarta">{errors.name}</p>}
-                    </div>
-                    <div>
-                      <label htmlFor="email" className={labelClass}>Email</label>
-                      <input id="email" name="email" type="email" autoComplete="email"
-                        value={form.email} onChange={handleChange}
-                        placeholder="your@email.com" className={inputClass('email')} />
-                      {errors.email && <p className="text-red-400 text-[11px] mt-1 font-jakarta">{errors.email}</p>}
-                    </div>
+                    <Field id="name" name="name" label="Name" autoComplete="name" value={form.name} onChange={handleChange} error={errors.name} />
+                    <Field id="email" name="email" type="email" label="Email" autoComplete="email" value={form.email} onChange={handleChange} error={errors.email} />
                   </div>
+                  <Field id="subject" name="subject" label="Subject" maxLength={200} value={form.subject} onChange={handleChange} error={errors.subject} />
+                  <Field as="textarea" id="message" name="message" label="Message" rows={6} maxLength={5000} value={form.message} onChange={handleChange} error={errors.message} />
 
-                  <div>
-                    <label htmlFor="subject" className={labelClass}>Subject</label>
-                    <input id="subject" name="subject" type="text"
-                      value={form.subject} onChange={handleChange}
-                      placeholder="What is this about?" className={inputClass('subject')} />
-                    {errors.subject && <p className="text-red-400 text-[11px] mt-1 font-jakarta">{errors.subject}</p>}
-                  </div>
+                  {formError && <p role="alert" className="border border-red-400/60 bg-red-950/30 text-red-300 font-jakarta text-sm p-4">{formError}</p>}
 
-                  <div>
-                    <label htmlFor="message" className={labelClass}>Message</label>
-                    <textarea id="message" name="message" rows={6}
-                      value={form.message} onChange={handleChange}
-                      placeholder="Your message…" className={`${inputClass('message')} resize-none`} />
-                    {errors.message && <p className="text-red-400 text-[11px] mt-1 font-jakarta">{errors.message}</p>}
-                  </div>
-
-                  <button type="submit"
+                  <button type="submit" disabled={sending}
                     className="w-full flex items-center justify-center gap-3 py-4 bg-[#C5A880] text-[#121212]
-                               font-jakarta font-bold text-[10px] tracking-[0.2em] uppercase
-                               transition-all duration-300 hover:bg-[#D4A373]
+                               font-jakarta font-bold text-xs tracking-[0.15em] uppercase
+                               transition-all duration-300 hover:bg-[#D4A373] disabled:opacity-60
                                focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A880]">
-                    <Send size={14} aria-hidden="true" /> SEND MESSAGE
+                    <Send size={14} aria-hidden="true" /> {sending ? 'Sending…' : 'Send message'}
                   </button>
                 </form>
               )}
