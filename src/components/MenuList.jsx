@@ -1,55 +1,52 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { staggerContainer } from '../utils/animations';
+import FavouriteButton from './FavouriteButton';
+import MenuDialog from './MenuDialog';
+import { imageAt } from '../lib/images';
 
-const itemVariant = {
-  hidden:  { opacity: 0, y: 20 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.55, ease: [0.25, 0.46, 0.45, 0.94] } },
-};
-
-const MenuItem = ({ item }) => {
+const MenuCard = ({ item, index, onOpen }) => {
   const soldOut = item.available === false;
   return (
-    <motion.li
-      variants={itemVariant}
-      className="group flex items-start gap-4 sm:gap-5 py-5 border-b border-border-dark last:border-b-0 hover:border-coffee-gold/30 transition-colors duration-300"
-    >
-      <div className="shrink-0 w-16 h-16 overflow-hidden bg-secondary-dark">
-        <img src={item.image} alt="" width={64} height={64} loading="lazy" decoding="async"
-          className={`w-full h-full object-cover transition-transform duration-500 group-hover:scale-110 ${soldOut ? 'grayscale opacity-50' : ''}`} />
-      </div>
-      <div className="flex-1 min-w-0">
-        <div className="flex items-baseline gap-3">
-          <h3 className={`font-playfair font-semibold text-base sm:text-lg leading-snug transition-colors duration-300 ${soldOut ? 'text-muted-text' : 'text-off-white group-hover:text-coffee-gold'}`}>
-            {item.name}
-          </h3>
-          <span className="flex-1 min-w-4 border-b border-dotted border-[#4A4A4A]" aria-hidden="true" />
-          {soldOut
-            ? <span className="shrink-0 font-jakarta font-semibold text-muted-text text-xs">Sold out</span>
-            : <span className="shrink-0 font-playfair font-bold text-coffee-gold text-base sm:text-lg">${item.price.toFixed(2)}</span>}
-        </div>
-        <p className="font-jakarta text-muted-text text-sm leading-relaxed mt-1">{item.composition}</p>
-      </div>
+    <motion.li layout="position"
+      initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.1 }}
+      transition={{ duration: 0.45, delay: (index % 4) * 0.06 }}
+      className="group relative">
+      <button type="button" onClick={onOpen} aria-haspopup="dialog"
+        className="w-full h-full flex sm:flex-col text-left bg-charcoal border border-border-dark cursor-pointer
+          transition-[border-color,transform] duration-300 hover:border-coffee-gold/60 sm:hover:-translate-y-1">
+        <span className="block shrink-0 w-28 sm:w-full sm:aspect-[4/3] overflow-hidden bg-secondary-dark">
+          <img src={imageAt(item.image, 480)} alt="" loading="lazy" decoding="async"
+            className={`w-full h-full min-h-28 object-cover transition-transform duration-700 group-hover:scale-105 ${soldOut ? 'grayscale opacity-50' : ''}`} />
+        </span>
+        <span className="flex-1 min-w-0 flex flex-col p-4 sm:p-5">
+          <span className="font-playfair font-semibold text-off-white text-lg leading-snug pr-10 sm:pr-0 group-hover:text-coffee-gold transition-colors">{item.name}</span>
+          <span className="font-jakarta text-muted-text text-sm leading-relaxed mt-1 mb-3 max-sm:pr-8">{item.composition}</span>
+          <span className={`mt-auto font-playfair font-bold text-lg ${soldOut ? 'text-muted-text' : 'text-coffee-gold'}`}>
+            {soldOut ? 'Sold out' : `$${item.price.toFixed(2)}`}
+          </span>
+        </span>
+      </button>
+      <FavouriteButton name={item.name}
+        className="absolute top-2 right-2 w-11 h-11 flex items-center justify-center sm:bg-matte-black/75 text-off-white hover:text-coffee-gold transition-colors" />
     </motion.li>
   );
 };
 
-// Two-column price list shared by every menu page and the home page.
-const MenuList = ({ items }) => {
-  if (!items.length) {
-    return <p className="text-center font-jakarta text-muted-text text-sm py-10">Nothing here right now. Please check back soon.</p>;
-  }
-  const half = Math.ceil(items.length / 2);
+// Photo cards shared by every menu page and the home page. Selecting one opens a close-up.
+const MenuList = ({ items, empty = 'Nothing here right now. Please check back soon.' }) => {
+  const [openName, setOpenName] = useState(null);
+  const openIndex = items.findIndex((i) => i.name === openName);
+
+  if (!items.length) return <p className="text-center font-jakarta text-muted-text text-sm py-10">{empty}</p>;
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-12 xl:gap-x-20">
-      {[items.slice(0, half), items.slice(half)].map((column, i) => (
-        <motion.ul key={i} variants={staggerContainer(0.07, i * 0.12)} initial="hidden" whileInView="visible"
-          viewport={{ once: true, amount: 0.05 }}
-          className={i === 0 ? 'max-lg:[&>li:last-child]:border-b' : ''}>
-          {column.map((item) => <MenuItem key={item.id} item={item} />)}
-        </motion.ul>
-      ))}
-    </div>
+    <>
+      <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-5">
+        {items.map((item, i) => <MenuCard key={item.name} item={item} index={i} onOpen={() => setOpenName(item.name)} />)}
+      </ul>
+      {openIndex >= 0 && (
+        <MenuDialog items={items} index={openIndex} onNavigate={(i) => setOpenName(items[i].name)} onClose={() => setOpenName(null)} />
+      )}
+    </>
   );
 };
 

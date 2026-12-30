@@ -109,3 +109,13 @@ h1, h2, h3, h4, h5, h6 {
   background: radial-gradient(ellipse at center, transparent 40%, rgba(0,0,0,0.55) 100%);
   pointer-events: none;
 }
+
+/* Hero slide timer. When a bar finishes filling, Hero moves to the next slide. */
+@keyframes slideTimer { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.slide-timer { transform-origin: left; animation: slideTimer 6s linear forwards; }
+
+/* Dish close-up */
+html:has(dialog[open]) { overflow: hidden; }
+.dish-dialog::backdrop { background: rgb(0 0 0 / 0.75); }
+.dish-dialog[open] { animation: dishIn 0.3s ease-out; }
+@keyframes dishIn { from { opacity: 0; transform: translateY(16px); } }
