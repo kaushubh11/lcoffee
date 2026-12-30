@@ -1,5 +1,6 @@
 import React from 'react';
 import Hero from '../components/Hero';
+import QuickBook from '../components/QuickBook';
 import About from '../components/About';
 import Services from '../components/Services';
 import PopularMenu from '../components/PopularMenu';
@@ -15,6 +16,7 @@ import BookingCTA from '../components/BookingCTA';
 const Home = () => (
   <>
     <Hero />
+    <QuickBook />
     <About />
     <Services />
     <PopularMenu />

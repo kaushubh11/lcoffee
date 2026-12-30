@@ -1,26 +1,39 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Clock, MapPin, Phone, Mail, CheckCircle2 } from 'lucide-react';
 import PageHero from '../components/PageHero';
 import Field, { focusFirstError } from '../components/Field';
 import { api } from '../lib/api';
 import {
-  MAX_DAYS_AHEAD, MAX_GUESTS, addDays, cafeNow, formatDate, formatTime, hoursSummary, slotsFor,
+  MAX_DAYS_AHEAD, MAX_GUESTS, addDays, cafeNow, firstOpenDate, formatDate, formatTime, hoursSummary, slotsFor,
 } from '../../shared/booking';
 import { fadeUp, viewport } from '../utils/animations';
 
 const workingHours = hoursSummary();
 const isEmail = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
 
-// First day that still has a bookable time
-const firstOpenDate = () => {
-  const { date } = cafeNow();
-  for (let i = 0; i <= MAX_DAYS_AHEAD; i += 1) {
-    if (slotsFor(addDays(date, i)).length) return addDays(date, i);
-  }
-  return date;
-};
 const emptyForm = () => ({ name: '', email: '', phone: '', guests: '2', date: firstOpenDate(), time: '', message: '' });
+
+// Choices carried over from the home page booking bar or a dish: ?guests=&date=&time=&item=
+const formFrom = (params) => {
+  const form = emptyForm();
+  const guests = Number(params.get('guests'));
+  if (Number.isInteger(guests) && guests >= 1 && guests <= MAX_GUESTS) form.guests = String(guests);
+  if (slotsFor(params.get('date')).length) form.date = params.get('date');
+  form.time = params.get('time') ?? '';
+  const item = params.get('item');
+  if (item) form.message = `We would like to try the ${item.slice(0, 80)}.`;
+  return form;
+};
+
+// The next few days with open tables, for one-tap picking
+const nextDays = (today) => Array.from({ length: 10 }, (_, i) => addDays(today, i)).filter((d) => slotsFor(d).length).slice(0, 5);
+const dayName = (date, today) => {
+  if (date === today) return 'Today';
+  if (date === addDays(today, 1)) return 'Tomorrow';
+  return new Date(`${date}T00:00:00Z`).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' });
+};
 
 const TimePicker = ({ slots, guests, value, onChange, error, failed, onRetry }) => (
   <fieldset data-invalid={Boolean(error)} aria-describedby={error ? 'res-time-error' : undefined}>
@@ -49,7 +62,7 @@ const TimePicker = ({ slots, guests, value, onChange, error, failed, onRetry }) 
                 peer-focus-visible:ring-2 peer-focus-visible:ring-coffee-gold peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-charcoal
                 peer-disabled:text-[#7A7A7A] peer-disabled:border-border-dark peer-disabled:cursor-not-allowed">
                 {formatTime(time)}
-                {full && <span className="text-[11px]">Full</span>}
+                {full && <span className="text-xs">Full</span>}
               </span>
             </label>
           );
@@ -61,7 +74,8 @@ const TimePicker = ({ slots, guests, value, onChange, error, failed, onRetry }) 
 );
 
 const ReservationPage = () => {
-  const [form, setForm] = useState(emptyForm);
+  const [params] = useSearchParams();
+  const [form, setForm] = useState(() => formFrom(params));
   const [errors, setErrors] = useState({});
   const [formError, setFormError] = useState('');
   const [booking, setBooking] = useState(null);
@@ -224,6 +238,17 @@ const ReservationPage = () => {
                         value={form.date} onChange={handleChange} error={errors.date} />
                     </div>
 
+                    <div className="flex flex-wrap gap-2" role="group" aria-label="Quick dates">
+                      {nextDays(today).map((d) => (
+                        <button key={d} type="button" aria-pressed={form.date === d}
+                          onClick={() => handleChange({ target: { name: 'date', value: d } })}
+                          className={`px-4 min-h-11 border font-jakarta text-sm transition-colors ${form.date === d
+                            ? 'border-coffee-gold text-coffee-gold bg-coffee-gold/10' : 'border-[#3A3A3A] text-off-white hover:border-coffee-gold'}`}>
+                          {dayName(d, today)}
+                        </button>
+                      ))}
+                    </div>
+
                     {form.date && (
                       <TimePicker slots={slots} guests={guests} value={time} onChange={handleChange} error={errors.time}
                         failed={current && times.failed}
@@ -237,6 +262,10 @@ const ReservationPage = () => {
                     </div>
                     <Field as="textarea" id="res-message" name="message" label="Special requests" optional rows={3} maxLength={1000}
                       placeholder="Window seat, birthday, dietary needs…" value={form.message} onChange={handleChange} error={errors.message} />
+
+                    <p role="status" className="font-jakarta text-off-white text-sm border-l-2 border-coffee-gold pl-4">
+                      {time ? `Table for ${guests}, ${formatDate(form.date)} at ${formatTime(time)}` : 'Choose a time to see your booking summary.'}
+                    </p>
 
                     {formError && <p role="alert" className="border border-red-400/60 bg-red-950/30 text-red-300 font-jakarta text-sm p-4">{formError}</p>}
 

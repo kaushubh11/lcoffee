@@ -87,3 +87,30 @@ export const slotsFor = (date, now = cafeNow()) => {
   }
   return slots;
 };
+
+// First day that still has a bookable time.
+export const firstOpenDate = () => {
+  const { date } = cafeNow();
+  for (let i = 0; i <= MAX_DAYS_AHEAD; i += 1) {
+    if (slotsFor(addDays(date, i)).length) return addDays(date, i);
+  }
+  return date;
+};
+
+// Is the café open right now, and when does that next change?
+export const openStatus = (now = cafeNow()) => {
+  const weekday = new Date(`${now.date}T00:00:00Z`).getUTCDay();
+  const today = HOURS[weekday];
+  if (today && now.time >= today.open && now.time < today.close) {
+    return { open: true, label: `Open now until ${formatTime(today.close)}` };
+  }
+  if (today && now.time < today.open) return { open: false, label: `Opens today at ${formatTime(today.open)}` };
+  for (let i = 1; i <= 7; i += 1) {
+    const next = HOURS[(weekday + i) % 7];
+    if (next) {
+      const day = i === 1 ? 'tomorrow' : DAYS[(weekday + i) % 7];
+      return { open: false, label: `Closed, opens ${day} at ${formatTime(next.open)}` };
+    }
+  }
+  return { open: false, label: 'Closed' };
+};
