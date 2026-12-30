@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { motion, useInView } from 'framer-motion';
-import { stats } from '../data/coffeeData';
-import { viewport } from '../utils/animations';
+import { stats } from '../../data/coffeeData';
+import { viewport } from '../../lib/animations';
 
 // Animates a number from 0 to `target` over `duration` ms using rAF.
 // Only starts once `shouldStart` becomes true (i.e. when the section enters view).

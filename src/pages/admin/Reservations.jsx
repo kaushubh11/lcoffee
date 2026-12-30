@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Mail, Phone } from 'lucide-react';
 import { api } from '../../lib/api';
-import { inputClass } from '../../components/Field';
+import { inputClass } from '../../components/common/Field';
 import { formatDate, formatTime } from '../../../shared/booking';
 import { Badge, Button, Empty, Header, Notice, Pager } from './ui';
 import { useLoad } from './useLoad';

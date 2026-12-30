@@ -1,8 +1,8 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ChevronLeft, ChevronRight, Star } from 'lucide-react';
-import { useContent } from '../context/ContentContext';
-import { viewport } from '../utils/animations';
+import { useContent } from '../../context/ContentContext';
+import { viewport } from '../../lib/animations';
 
 const AUTOPLAY_MS = 5000;
 

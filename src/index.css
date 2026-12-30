@@ -99,17 +99,6 @@ h1, h2, h3, h4, h5, h6 {
   animation: kenBurns 6s ease-out forwards;
 }
 
-/* Radial vignette on the hero section — darkens the edges without
-   touching the centre where the text lives. Applied via ::after
-   so it sits on top of any child background images. */
-.vignette::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(ellipse at center, transparent 40%, rgba(0,0,0,0.55) 100%);
-  pointer-events: none;
-}
-
 /* Hero slide timer. When a bar finishes filling, Hero moves to the next slide. */
 @keyframes slideTimer { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 .slide-timer { transform-origin: left; animation: slideTimer 6s linear forwards; }

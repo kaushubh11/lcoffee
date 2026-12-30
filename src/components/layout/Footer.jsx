@@ -2,9 +2,9 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { MapPin, Phone, Mail, Share2, Rss, Link as LinkIcon, Play } from 'lucide-react';
-import { footerGallery } from '../data/coffeeData';
-import { hoursSummary } from '../../shared/booking';
-import { fadeUp, staggerContainer, viewport } from '../utils/animations';
+import { footerGallery } from '../../data/coffeeData';
+import { hoursSummary } from '../../../shared/booking';
+import { fadeUp, staggerContainer, viewport } from '../../lib/animations';
 
 const hours = hoursSummary();
 

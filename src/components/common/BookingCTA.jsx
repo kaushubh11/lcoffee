@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { viewport } from '../utils/animations';
+import { viewport } from '../../lib/animations';
 
 const BookingCTA = () => (
   <section id="booking" className="relative py-28 lg:py-40 overflow-hidden" aria-labelledby="booking-heading">

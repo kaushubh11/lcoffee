@@ -1,13 +1,13 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Search } from 'lucide-react';
-import PageHero from '../components/PageHero';
-import BookingCTA from '../components/BookingCTA';
-import MenuList from '../components/MenuList';
-import { inputClass } from '../components/Field';
+import PageHero from '../components/common/PageHero';
+import BookingCTA from '../components/common/BookingCTA';
+import MenuList from '../components/common/MenuList';
+import { inputClass } from '../components/common/Field';
 import { useContent } from '../context/ContentContext';
 import { useFavourites } from '../lib/favourites';
-import { viewport } from '../utils/animations';
+import { viewport } from '../lib/animations';
 
 const TABS = [
   { key: 'coffee',     label: 'Coffee',        source: 'menuItems'       },

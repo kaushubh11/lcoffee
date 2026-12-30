@@ -2,7 +2,7 @@ import React, { useState, useEffect, useCallback } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence, useMotionValue, useReducedMotion, useSpring } from 'framer-motion';
 import { ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react';
-import { heroSlides } from '../data/coffeeData';
+import { heroSlides } from '../../data/coffeeData';
 
 // Ken Burns scale runs in CSS so it works even when Framer Motion is reduced
 const contentVariants = {

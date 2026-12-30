@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { NavLink, Link, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X, ChevronDown } from 'lucide-react';
-import { navLinks } from '../data/coffeeData';
+import { navLinks } from '../../data/coffeeData';
 
 // Mobile drawer slides in from the right
 const drawerVariants = {

@@ -1,11 +1,11 @@
 import React, { Suspense, lazy } from 'react';
 import { Routes, Route, Outlet, useLocation } from 'react-router-dom';
 import { MotionConfig, motion } from 'framer-motion';
-import TopBar from './components/TopBar';
-import Navbar from './components/Navbar';
-import Footer from './components/Footer';
-import ScrollTools from './components/ScrollTools';
-import ScrollToTop from './components/ScrollToTop';
+import TopBar from './components/layout/TopBar';
+import Navbar from './components/layout/Navbar';
+import Footer from './components/layout/Footer';
+import ScrollTools from './components/layout/ScrollTools';
+import ScrollToTop from './components/layout/ScrollToTop';
 import { ContentProvider } from './context/ContentContext';
 
 // Core Pages

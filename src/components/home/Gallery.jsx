@@ -1,9 +1,9 @@
 import React, { useState, useRef } from 'react';
 import { motion } from 'framer-motion';
 import { Maximize2 } from 'lucide-react';
-import GalleryLightbox from './GalleryLightbox';
-import { useContent } from '../context/ContentContext';
-import { viewport } from '../utils/animations';
+import GalleryLightbox from '../common/GalleryLightbox';
+import { useContent } from '../../context/ContentContext';
+import { viewport } from '../../lib/animations';
 
 const GalleryTile = ({ item, index, onOpen, setTileRef }) => (
   <motion.button

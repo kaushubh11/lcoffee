@@ -56,7 +56,7 @@ const PageHero = ({ label, heading, breadcrumb }) => {
           <Link to="/" className="hover:text-[#C5A880] transition-colors duration-200 focus-visible:text-[#C5A880]">
             Home
           </Link>
-          {breadcrumb.map((crumb, i) => (
+          {breadcrumb.map((crumb) => (
             <React.Fragment key={crumb.label}>
               <span aria-hidden="true">/</span>
               {crumb.to ? (

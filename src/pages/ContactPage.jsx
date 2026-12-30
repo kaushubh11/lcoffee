@@ -1,11 +1,11 @@
 import React, { useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { MapPin, Phone, Mail, Send, Check } from 'lucide-react';
-import PageHero from '../components/PageHero';
-import Field, { focusFirstError } from '../components/Field';
+import PageHero from '../components/common/PageHero';
+import Field, { focusFirstError } from '../components/common/Field';
 import { api } from '../lib/api';
 import { hoursSummary } from '../../shared/booking';
-import { fadeUp, viewport } from '../utils/animations';
+import { fadeUp, viewport } from '../lib/animations';
 
 // Simple email regex — good enough for client-side hint, not a security check
 const isValidEmail = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);

@@ -14,10 +14,10 @@ import {
   Clock,
   HeartHandshake,
 } from 'lucide-react';
-import PageHero from '../components/PageHero';
-import BookingCTA from '../components/BookingCTA';
+import PageHero from '../components/common/PageHero';
+import BookingCTA from '../components/common/BookingCTA';
 import { allServices } from '../data/coffeeData';
-import { fadeUp, staggerContainer, viewport } from '../utils/animations';
+import { fadeUp, staggerContainer, viewport } from '../lib/animations';
 
 const iconMap = {
   UtensilsCrossed,

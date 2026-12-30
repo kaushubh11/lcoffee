@@ -1,8 +1,8 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Leaf, BadgeCheck } from 'lucide-react';
-import { features } from '../data/coffeeData';
-import { fadeUp, scaleIn, staggerContainer, viewport } from '../utils/animations';
+import { features } from '../../data/coffeeData';
+import { fadeUp, scaleIn, staggerContainer, viewport } from '../../lib/animations';
 
 // Maps icon strings from data to Lucide components — same pattern as Services.
 const iconMap = { Leaf, BadgeCheck };

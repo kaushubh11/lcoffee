@@ -2,13 +2,13 @@ import React, { useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Clock, MapPin, Phone, Mail, CheckCircle2 } from 'lucide-react';
-import PageHero from '../components/PageHero';
-import Field, { focusFirstError } from '../components/Field';
+import PageHero from '../components/common/PageHero';
+import Field, { focusFirstError } from '../components/common/Field';
 import { api } from '../lib/api';
 import {
   MAX_DAYS_AHEAD, MAX_GUESTS, addDays, cafeNow, firstOpenDate, formatDate, formatTime, hoursSummary, slotsFor,
 } from '../../shared/booking';
-import { fadeUp, viewport } from '../utils/animations';
+import { fadeUp, viewport } from '../lib/animations';
 
 const workingHours = hoursSummary();
 const isEmail = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);

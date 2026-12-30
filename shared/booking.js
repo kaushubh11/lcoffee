@@ -72,9 +72,6 @@ export const isDate = (date) => {
   return !Number.isNaN(d.getTime()) && d.toISOString().slice(0, 10) === date;
 };
 
-export const todayHoursLabel = () =>
-  hoursLabel(HOURS[new Date(`${cafeNow().date}T00:00:00Z`).getUTCDay()]);
-
 // Bookable times for a date. Empty when closed, in the past or too far ahead.
 export const slotsFor = (date, now = cafeNow()) => {
   if (!isDate(date) || date < now.date || date > addDays(now.date, MAX_DAYS_AHEAD)) return [];

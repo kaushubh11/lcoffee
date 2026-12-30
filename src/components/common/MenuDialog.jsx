@@ -2,7 +2,7 @@ import React, { useLayoutEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import FavouriteButton from './FavouriteButton';
-import { imageAt } from '../lib/images';
+import { imageAt } from '../../lib/images';
 
 const iconButton = `w-11 h-11 flex items-center justify-center border border-[#3A3A3A] text-off-white
   hover:border-coffee-gold hover:text-coffee-gold transition-colors`;

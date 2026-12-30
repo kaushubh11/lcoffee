@@ -1,11 +1,11 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Award, Calendar, Compass, ShieldCheck, HeartHandshake } from 'lucide-react';
-import PageHero from '../components/PageHero';
-import BookingCTA from '../components/BookingCTA';
-import Stats from '../components/Stats';
+import PageHero from '../components/common/PageHero';
+import BookingCTA from '../components/common/BookingCTA';
+import Stats from '../components/common/Stats';
 import { historyTimeline } from '../data/coffeeData';
-import { fadeUp, viewport } from '../utils/animations';
+import { fadeUp, viewport } from '../lib/animations';
 
 const milestones = [
   { icon: Award, label: '30+ Years', desc: 'Of Artisanal Roasting & Culinary Heritage' },

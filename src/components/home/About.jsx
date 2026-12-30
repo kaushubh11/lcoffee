@@ -2,7 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowRight, Leaf } from 'lucide-react';
-import { aboutData } from '../data/coffeeData';
+import { aboutData } from '../../data/coffeeData';
 
 // Reusable fade-up preset — delay lets us stagger child elements
 // without copy-pasting the full transition object everywhere.

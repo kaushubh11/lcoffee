@@ -1,12 +1,11 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ArrowRight, Leaf, BadgeCheck, Coffee } from 'lucide-react';
-import PageHero from '../components/PageHero';
-import Stats from '../components/Stats';
-import BookingCTA from '../components/BookingCTA';
+import { Leaf, BadgeCheck, Coffee } from 'lucide-react';
+import PageHero from '../components/common/PageHero';
+import Stats from '../components/common/Stats';
+import BookingCTA from '../components/common/BookingCTA';
 import { aboutData } from '../data/coffeeData';
-import { fadeUp, viewport } from '../utils/animations';
+import { fadeUp, viewport } from '../lib/animations';
 
 const AboutPage = () => {
   const { heading, description, secondary, quote, image } = aboutData;

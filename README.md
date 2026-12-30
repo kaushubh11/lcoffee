@@ -43,7 +43,14 @@ Vercel builds the website and runs the API from `api/index.js`; `vercel.json` ho
 | `server/models.js` | Database collections and validation |
 | `server/app.js` | API routes |
 | `server/reservations.js` | Seat availability and booking rules |
+| `api/index.js` | Vercel's entry point to the API; Vercel needs it in this folder |
+| `src/App.jsx` | Every page address and the shared page layout |
+| `src/pages/` | One file per page |
 | `src/pages/admin/` | Staff dashboard |
+| `src/components/layout/` | Top bar, navigation, footer and scroll tools, shown on every page |
+| `src/components/home/` | Sections of the home page |
+| `src/components/common/` | Pieces reused across pages |
 | `src/data/coffeeData.js` | Page copy and starter content |
+| `src/lib/` | Small helpers: API calls, animations, favourites, images |
 
 Run the API tests with `npm test`.

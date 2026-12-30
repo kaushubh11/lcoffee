@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import Field from './Field';
-import { MAX_DAYS_AHEAD, MAX_GUESTS, addDays, cafeNow, firstOpenDate, formatTime, slotsFor } from '../../shared/booking';
+import Field from '../common/Field';
+import { MAX_DAYS_AHEAD, MAX_GUESTS, addDays, cafeNow, firstOpenDate, formatTime, slotsFor } from '../../../shared/booking';
 
 // Home page shortcut: pick a table here, finish on /reservation, which checks live seats.
 const QuickBook = () => {

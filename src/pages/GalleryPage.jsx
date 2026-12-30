@@ -1,9 +1,9 @@
 import React, { useState, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Maximize2 } from 'lucide-react';
-import PageHero from '../components/PageHero';
-import BookingCTA from '../components/BookingCTA';
-import GalleryLightbox from '../components/GalleryLightbox';
+import PageHero from '../components/common/PageHero';
+import BookingCTA from '../components/common/BookingCTA';
+import GalleryLightbox from '../components/common/GalleryLightbox';
 import { useContent } from '../context/ContentContext';
 
 const GalleryPage = () => {

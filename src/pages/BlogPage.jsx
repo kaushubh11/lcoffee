@@ -2,10 +2,10 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Calendar, MessageCircle, ArrowRight, Maximize2 } from 'lucide-react';
-import PageHero from '../components/PageHero';
-import BlogModal from '../components/BlogModal';
+import PageHero from '../components/common/PageHero';
+import BlogModal from '../components/common/BlogModal';
 import { useContent } from '../context/ContentContext';
-import { staggerContainer } from '../utils/animations';
+import { staggerContainer } from '../lib/animations';
 
 const cardVariant = {
   hidden: { opacity: 0, y: 24 },

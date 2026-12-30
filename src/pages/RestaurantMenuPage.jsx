@@ -1,7 +1,7 @@
 import React from 'react';
-import PageHero from '../components/PageHero';
-import BookingCTA from '../components/BookingCTA';
-import MenuList from '../components/MenuList';
+import PageHero from '../components/common/PageHero';
+import BookingCTA from '../components/common/BookingCTA';
+import MenuList from '../components/common/MenuList';
 import { useContent } from '../context/ContentContext';
 
 const RestaurantMenuPage = () => {

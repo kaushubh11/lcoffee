@@ -1,15 +1,15 @@
 import React from 'react';
-import Hero from '../components/Hero';
-import QuickBook from '../components/QuickBook';
-import About from '../components/About';
-import Services from '../components/Services';
-import PopularMenu from '../components/PopularMenu';
-import FeatureHighlight from '../components/FeatureHighlight';
-import Gallery from '../components/Gallery';
-import Testimonials from '../components/Testimonials';
-import Stats from '../components/Stats';
-import Blog from '../components/Blog';
-import BookingCTA from '../components/BookingCTA';
+import Hero from '../components/home/Hero';
+import QuickBook from '../components/home/QuickBook';
+import About from '../components/home/About';
+import Services from '../components/home/Services';
+import PopularMenu from '../components/home/PopularMenu';
+import FeatureHighlight from '../components/home/FeatureHighlight';
+import Gallery from '../components/home/Gallery';
+import Testimonials from '../components/home/Testimonials';
+import Stats from '../components/common/Stats';
+import Blog from '../components/home/Blog';
+import BookingCTA from '../components/common/BookingCTA';
 
 // The home page assembles all section components in order.
 // No PageHero here — the Hero carousel IS the page banner.

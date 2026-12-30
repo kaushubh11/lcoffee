@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { openStatus } from '../../shared/booking';
+import { openStatus } from '../../../shared/booking';
 
 // Thin ribbon that sits above the navbar.
 // Intentionally kept very simple — just hours and address.

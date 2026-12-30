@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import FavouriteButton from './FavouriteButton';
 import MenuDialog from './MenuDialog';
-import { imageAt } from '../lib/images';
+import { imageAt } from '../../lib/images';
 
 const MenuCard = ({ item, index, onOpen }) => {
   const soldOut = item.available === false;

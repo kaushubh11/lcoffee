@@ -1,7 +1,7 @@
 import React, { useRef, useState } from 'react';
 import { Plus } from 'lucide-react';
 import { api } from '../../lib/api';
-import Field, { focusFirstError } from '../../components/Field';
+import Field, { focusFirstError } from '../../components/common/Field';
 import { cafeNow } from '../../../shared/booking';
 import { Badge, Button, Dialog, Empty, Header, Notice } from './ui';
 import { useLoad } from './useLoad';

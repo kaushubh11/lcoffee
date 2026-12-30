@@ -2,10 +2,10 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Plus, Minus, HelpCircle, Phone, MessageSquare } from 'lucide-react';
-import PageHero from '../components/PageHero';
-import BookingCTA from '../components/BookingCTA';
+import PageHero from '../components/common/PageHero';
+import BookingCTA from '../components/common/BookingCTA';
 import { useContent } from '../context/ContentContext';
-import { fadeUp, viewport } from '../utils/animations';
+import { fadeUp, viewport } from '../lib/animations';
 
 const FAQPage = () => {
   const { faqItems } = useContent();

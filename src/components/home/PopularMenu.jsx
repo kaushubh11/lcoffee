@@ -1,9 +1,9 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import MenuList from './MenuList';
-import { useContent } from '../context/ContentContext';
-import { viewport } from '../utils/animations';
+import MenuList from '../common/MenuList';
+import { useContent } from '../../context/ContentContext';
+import { viewport } from '../../lib/animations';
 
 const PopularMenu = () => {
   const { popularItems } = useContent();

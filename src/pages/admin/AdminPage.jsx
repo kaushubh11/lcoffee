@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { CalendarDays, Coffee, HelpCircle, Image, LogOut, Mail, Newspaper, Quote } from 'lucide-react';
 import { api } from '../../lib/api';
-import Field from '../../components/Field';
+import Field from '../../components/common/Field';
 import { Button } from './ui';
 import Reservations from './Reservations';
 import Messages from './Messages';

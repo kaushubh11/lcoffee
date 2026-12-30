@@ -2,7 +2,7 @@ import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, Calendar, MessageCircle, Clock, ChevronLeft, ChevronRight, ExternalLink } from 'lucide-react';
-import { useContent } from '../context/ContentContext';
+import { useContent } from '../../context/ContentContext';
 
 const backdropVariants = {
   hidden: { opacity: 0 },

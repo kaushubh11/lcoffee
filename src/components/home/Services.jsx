@@ -2,8 +2,8 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { UtensilsCrossed, Coffee, ShoppingBag, ArrowRight } from 'lucide-react';
-import { services } from '../data/coffeeData';
-import { fadeUp, staggerContainer, viewport } from '../utils/animations';
+import { services } from '../../data/coffeeData';
+import { fadeUp, staggerContainer, viewport } from '../../lib/animations';
 
 const photo = (id) => `https://images.unsplash.com/photo-${id}?w=700&q=75&auto=format&fit=crop`;
 const photos = {

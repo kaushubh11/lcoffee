@@ -2,9 +2,9 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { MessageCircle, Calendar, ArrowRight, Maximize2 } from 'lucide-react';
-import BlogModal from './BlogModal';
-import { useContent } from '../context/ContentContext';
-import { staggerContainer, viewport } from '../utils/animations';
+import BlogModal from '../common/BlogModal';
+import { useContent } from '../../context/ContentContext';
+import { staggerContainer, viewport } from '../../lib/animations';
 
 const cardVariant = {
   hidden: { opacity: 0, y: 28 },
