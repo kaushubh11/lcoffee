@@ -1,8 +1,10 @@
 import React, { Suspense, lazy } from 'react';
-import { Routes, Route, Outlet } from 'react-router-dom';
+import { Routes, Route, Outlet, useLocation } from 'react-router-dom';
+import { MotionConfig, motion } from 'framer-motion';
 import TopBar from './components/TopBar';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
+import ScrollTools from './components/ScrollTools';
 import ScrollToTop from './components/ScrollToTop';
 import { ContentProvider } from './context/ContentContext';
 
@@ -26,7 +28,10 @@ import GalleryPage        from './pages/GalleryPage';
 import FAQPage            from './pages/FAQPage';
 
 // Shared Layout wrapping fixed headers & footer
-const Layout = () => (
+const Layout = () => {
+  const { pathname } = useLocation();
+  return (
+  <MotionConfig reducedMotion="user">
   <ContentProvider>
     {/* Fixed top bar */}
     <div className="fixed top-0 left-0 right-0 z-50">
@@ -36,14 +41,18 @@ const Layout = () => (
     <div className="min-h-screen bg-[#121212]">
       <Navbar />
 
-      <main id="main-content">
+      {/* Each page fades in. Opacity only: a transform here would break fixed overlays. */}
+      <motion.main key={pathname} id="main-content" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.35 }}>
         <Outlet />
-      </main>
+      </motion.main>
 
       <Footer />
+      <ScrollTools />
     </div>
   </ContentProvider>
-);
+  </MotionConfig>
+  );
+};
 
 // Staff dashboard: loaded only when visited
 const AdminPage = lazy(() => import('./pages/admin/AdminPage'));
