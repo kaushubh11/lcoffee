@@ -42,6 +42,13 @@ test('booking rules', () => {
   assert.equal(hoursSummary()[0].days, 'Monday – Friday');
 });
 
+test('servers starting together do not copy the starter content twice', async () => {
+  const content = ['MenuItem', 'Post', 'GalleryItem', 'Testimonial', 'Faq'].map((name) => mongoose.model(name));
+  await Promise.all([...content, mongoose.model('Meta')].map((m) => m.deleteMany({})));
+  await Promise.all(Array.from({ length: 5 }, () => seedOnce()));
+  assert.deepEqual(await Promise.all(content.map((m) => m.countDocuments())), [20, 3, 12, 4, 8]);
+});
+
 test('content is seeded once and deletions stay deleted', async () => {
   const { body } = await call('GET', '/content');
   assert.equal(body.menu.length, 20);
