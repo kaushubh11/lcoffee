@@ -1,10 +1,16 @@
-import React from 'react';
-import { todayHoursLabel } from '../../shared/booking';
+import React, { useEffect, useState } from 'react';
+import { openStatus } from '../../shared/booking';
 
 // Thin ribbon that sits above the navbar.
 // Intentionally kept very simple — just hours and address.
 // The gold dots are purely decorative, so aria-hidden keeps them out of the a11y tree.
 const TopBar = () => {
+  const [status, setStatus] = useState(openStatus);
+  useEffect(() => {
+    const t = setInterval(() => setStatus(openStatus()), 30_000);
+    return () => clearInterval(t);
+  }, []);
+
   return (
     <div
       className="w-full bg-[#181818] border-b border-[#2A2A2A]"
@@ -16,9 +22,9 @@ const TopBar = () => {
 
           {/* Hours */}
           <div className="flex items-center gap-2 shrink-0">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#C5A880] flex-shrink-0" aria-hidden="true" />
-            <span className="text-[10px] sm:text-xs font-jakarta font-medium tracking-[0.15em] text-[#A5A5A5] uppercase whitespace-nowrap">
-              <span className="max-sm:hidden">Today </span>{todayHoursLabel()}
+            <span className={`w-2 h-2 rounded-full flex-shrink-0 ${status.open ? 'bg-emerald-400 motion-safe:animate-pulse' : 'bg-red-400'}`} aria-hidden="true" />
+            <span className="text-xs font-jakarta font-medium text-[#C8C8C8] whitespace-nowrap">
+              {status.label}
             </span>
           </div>
 
@@ -28,8 +34,8 @@ const TopBar = () => {
           {/* Address — truncates on very small screens instead of wrapping */}
           <div className="flex items-center gap-2 min-w-0">
             <span className="w-1.5 h-1.5 rounded-full bg-[#C5A880] flex-shrink-0" aria-hidden="true" />
-            <span className="text-[10px] sm:text-xs font-jakarta font-medium tracking-[0.15em] text-[#A5A5A5] uppercase truncate">
-              KRISHNAMANDIR PATAN, KATHMANDU
+            <span className="text-xs font-jakarta font-medium text-[#C8C8C8] truncate">
+              Krishnamandir Patan, Kathmandu
             </span>
           </div>
 

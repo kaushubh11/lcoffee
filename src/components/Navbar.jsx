@@ -1,5 +1,5 @@
-import React, { useState, useEffect, useRef, useCallback } from 'react';
-import { NavLink, Link, useNavigate, useLocation } from 'react-router-dom';
+import React, { useState, useEffect, useRef } from 'react';
+import { NavLink, Link, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X, ChevronDown } from 'lucide-react';
 import { navLinks } from '../data/coffeeData';
@@ -18,10 +18,11 @@ const itemVariants = {
 
 // Active link styling for NavLink — gold color + underline indicator
 const navLinkClass = ({ isActive }) =>
-  `relative font-jakarta font-medium text-[11px] tracking-[0.12em] uppercase transition-colors duration-200 py-1
+  `relative font-jakarta font-medium text-xs tracking-[0.12em] uppercase transition-colors duration-200 py-1
+   after:absolute after:bottom-0 after:inset-x-0 after:h-px after:bg-[#C5A880] after:origin-left after:transition-transform after:duration-300
    ${isActive
-     ? 'text-[#C5A880] after:absolute after:bottom-0 after:left-0 after:right-0 after:h-px after:bg-[#C5A880]'
-     : 'text-[#F5F1E8]/75 hover:text-[#C5A880]'
+     ? 'text-[#C5A880]'
+     : 'text-[#F5F1E8]/75 hover:text-[#C5A880] after:scale-x-0 hover:after:scale-x-100'
    }`;
 
 const Navbar = () => {
@@ -31,7 +32,7 @@ const Navbar = () => {
   const [mobilePages, setMobilePages] = useState(false); // mobile Pages submenu
 
   const dropdownRef = useRef(null);
-  const navigate    = useNavigate();
+  const hovering    = useRef(false); // a mouse already opened the dropdown, so its click must not close it
   const { pathname } = useLocation();
 
   // Close mobile menu on route change
@@ -82,8 +83,6 @@ const Navbar = () => {
     return () => document.removeEventListener('keydown', onKey);
   }, []);
 
-  const pagesLink = navLinks.find(l => l.hasDropdown);
-
   return (
     <nav
       className={`fixed left-0 right-0 z-40 transition-all duration-300
@@ -108,17 +107,19 @@ const Navbar = () => {
           </Link>
 
           {/* Desktop nav */}
-          <div className="hidden lg:flex items-center gap-8" role="list">
+          <div className="hidden lg:flex items-center gap-8 [&>div]:flex" role="list">
             {navLinks.map((link) => {
               if (link.hasDropdown) {
                 return (
-                  <div key={link.label} className="relative" ref={dropdownRef} role="listitem">
+                  <div key={link.label} className="relative flex items-center" ref={dropdownRef} role="listitem"
+                    onPointerEnter={(e) => { if (e.pointerType === 'mouse') { hovering.current = true; setDropdown(true); } }}
+                    onPointerLeave={(e) => { if (e.pointerType === 'mouse') { hovering.current = false; setDropdown(false); } }}>
                     <button
                       type="button"
-                      onClick={() => setDropdown(d => !d)}
+                      onClick={() => setDropdown(d => hovering.current || !d)}
                       aria-expanded={dropdown}
                       aria-haspopup="true"
-                      className={`flex items-center gap-1 font-jakarta font-medium text-[11px] tracking-[0.12em] uppercase
+                      className={`flex items-center gap-1 font-jakarta font-medium text-xs tracking-[0.12em] uppercase
                         transition-colors duration-200 py-1
                         ${(dropdown || link.children?.some(c => pathname === c.to)) ? 'text-[#C5A880]' : 'text-[#F5F1E8]/75 hover:text-[#C5A880]'}
                         focus-visible:outline-none focus-visible:text-[#C5A880]`}
@@ -138,7 +139,7 @@ const Navbar = () => {
                           animate={{ opacity: 1, y: 0 }}
                           exit={{ opacity: 0, y: 8 }}
                           transition={{ duration: 0.2 }}
-                          className="absolute top-full left-0 mt-2 min-w-[200px] bg-[#181818] border border-[#2A2A2A] py-2 z-50 shadow-2xl"
+                          className="absolute top-full left-0 mt-2 before:absolute before:-top-2 before:inset-x-0 before:h-2 min-w-[200px] bg-[#181818] border border-[#2A2A2A] py-2 z-50 shadow-2xl"
                           role="menu"
                         >
                           {link.children.map(child => {
@@ -149,7 +150,7 @@ const Navbar = () => {
                                 to={child.to}
                                 onClick={() => setDropdown(false)}
                                 role="menuitem"
-                                className={`flex items-center px-4 py-2.5 font-jakarta text-[11px] tracking-[0.1em] uppercase transition-all duration-150 focus-visible:outline-none
+                                className={`flex items-center px-4 py-2.5 font-jakarta text-xs tracking-[0.1em] uppercase transition-all duration-150 focus-visible:outline-none
                                   ${isChildActive
                                     ? 'text-[#C5A880] bg-[#222222]'
                                     : 'text-[#F5F1E8]/70 hover:text-[#C5A880] hover:bg-[#202020]'}`}
@@ -179,7 +180,7 @@ const Navbar = () => {
           <Link
             to="/reservation"
             className="hidden lg:inline-flex items-center px-5 py-2.5 bg-[#C5A880] text-[#121212]
-                       font-jakarta font-bold text-[10px] tracking-[0.18em] uppercase shrink-0
+                       font-jakarta font-bold text-xs tracking-[0.18em] uppercase shrink-0
                        transition-all duration-300 hover:bg-[#D4A373]
                        focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A880]"
           >
@@ -264,7 +265,7 @@ const Navbar = () => {
                           onClick={() => setMobilePages(p => !p)}
                           aria-expanded={mobilePages}
                           className="w-full flex items-center justify-between py-3 border-b border-[#2A2A2A] text-[#F5F1E8]/75 hover:text-[#C5A880]
-                                     font-jakarta text-[11px] tracking-[0.12em] uppercase transition-colors duration-200
+                                     font-jakarta text-xs tracking-[0.12em] uppercase transition-colors duration-200
                                      focus-visible:outline-none focus-visible:text-[#C5A880]"
                         >
                           {link.label}
@@ -289,7 +290,7 @@ const Navbar = () => {
                                       setIsOpen(false);
                                       setMobilePages(false);
                                     }}
-                                    className={`flex py-2.5 border-b border-[#2A2A2A] last:border-b-0 font-jakarta text-[10px] tracking-[0.12em] uppercase transition-colors duration-200 focus-visible:outline-none
+                                    className={`flex py-2.5 border-b border-[#2A2A2A] last:border-b-0 font-jakarta text-xs tracking-[0.12em] uppercase transition-colors duration-200 focus-visible:outline-none
                                       ${isChildActive ? 'text-[#C5A880] font-semibold' : 'text-[#A5A5A5] hover:text-[#C5A880]'}`}
                                   >
                                     {child.label}
@@ -310,7 +311,7 @@ const Navbar = () => {
                         end={link.to === '/'}
                         onClick={() => setIsOpen(false)}
                         className={({ isActive }) =>
-                          `flex py-3 border-b border-[#2A2A2A] font-jakarta text-[11px] tracking-[0.12em] uppercase transition-colors duration-200 focus-visible:outline-none
+                          `flex py-3 border-b border-[#2A2A2A] font-jakarta text-xs tracking-[0.12em] uppercase transition-colors duration-200 focus-visible:outline-none
                            ${isActive ? 'text-[#C5A880]' : 'text-[#F5F1E8]/75 hover:text-[#C5A880]'}`
                         }
                       >
@@ -327,7 +328,7 @@ const Navbar = () => {
                   to="/reservation"
                   onClick={() => setIsOpen(false)}
                   className="flex items-center justify-center w-full py-3.5 bg-[#C5A880] text-[#121212]
-                             font-jakarta font-bold text-[10px] tracking-[0.18em] uppercase
+                             font-jakarta font-bold text-xs tracking-[0.18em] uppercase
                              hover:bg-[#D4A373] transition-colors duration-300
                              focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A880]"
                 >
