@@ -1,5 +1,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
-// coffeeData.js — single source of truth for all page content
+// coffeeData.js — page copy, plus the starter menu, blog, gallery, reviews and FAQ.
+// Those last five are copied into MongoDB once and then edited at /admin; the
+// copies here are only shown when the API cannot be reached.
 // Updated for React Router: navLinks now use `to` (path) instead of `href`,
 // blogPosts include `slug` + `content`, services include `to` paths.
 // ─────────────────────────────────────────────────────────────────────────────
@@ -134,7 +136,7 @@ export const menuItems = [
     name: 'Flat White',
     composition: 'Double ristretto, micro-foam milk',
     price: 5.25,
-    image: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=120&q=80&auto=format&fit=crop',
+    image: 'https://images.unsplash.com/photo-1577968897966-3d4325b36b61?w=120&q=80&auto=format&fit=crop',
   },
   {
     id: 7,
@@ -148,7 +150,7 @@ export const menuItems = [
     name: 'Caramel Macchiato',
     composition: 'Vanilla, steamed milk, espresso, caramel drizzle',
     price: 6.50,
-    image: 'https://images.unsplash.com/photo-1485808191679-5f86510bd9d4?w=120&q=80&auto=format&fit=crop',
+    image: 'https://images.unsplash.com/photo-1485808191679-5f86510681a2?w=120&q=80&auto=format&fit=crop',
   },
 ];
 
@@ -159,14 +161,14 @@ export const restaurantItems = [
     name: 'Avocado Toast',
     composition: 'Sourdough, smashed avocado, poached egg, chilli flakes',
     price: 12.00,
-    image: 'https://images.unsplash.com/photo-1541519227354-08fa5d50c820?w=120&q=80&auto=format&fit=crop',
+    image: 'https://images.unsplash.com/photo-1541519227354-08fa5d50c44d?w=120&q=80&auto=format&fit=crop',
   },
   {
     id: 2,
     name: 'Eggs Benedict',
     composition: 'English muffin, Canadian bacon, hollandaise',
     price: 14.50,
-    image: 'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=120&q=80&auto=format&fit=crop',
+    image: 'https://images.unsplash.com/photo-1608039829572-78524f79c4c7?w=120&q=80&auto=format&fit=crop',
   },
   {
     id: 3,
@@ -180,14 +182,14 @@ export const restaurantItems = [
     name: 'Smoked Salmon Bagel',
     composition: 'Cream cheese, capers, red onion, dill',
     price: 13.50,
-    image: 'https://images.unsplash.com/photo-1551782450-a2132b4ba21d?w=120&q=80&auto=format&fit=crop',
+    image: 'https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?w=120&q=80&auto=format&fit=crop',
   },
   {
     id: 5,
     name: 'Club Sandwich',
     composition: 'Grilled chicken, bacon, lettuce, tomato, aioli',
     price: 13.00,
-    image: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=120&q=80&auto=format&fit=crop',
+    image: 'https://images.unsplash.com/photo-1567234669003-dce7a7a88821?w=120&q=80&auto=format&fit=crop',
   },
   {
     id: 6,
@@ -212,7 +214,7 @@ export const foodItems = [
     name: 'Blueberry Muffin',
     composition: 'Wild blueberries, lemon zest, streusel top',
     price: 3.00,
-    image: 'https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=120&q=80&auto=format&fit=crop',
+    image: 'https://images.unsplash.com/photo-1607958996333-41aef7caefaa?w=120&q=80&auto=format&fit=crop',
   },
   {
     id: 3,
@@ -240,7 +242,7 @@ export const foodItems = [
     name: 'Almond Danish',
     composition: 'Flaky pastry, almond frangipane, icing',
     price: 4.00,
-    image: 'https://images.unsplash.com/photo-1486428263684-28ec9e4f2584?w=120&q=80&auto=format&fit=crop',
+    image: 'https://images.unsplash.com/photo-1623334044303-241021148842?w=120&q=80&auto=format&fit=crop',
   },
 ];
 
@@ -262,13 +264,13 @@ export const features = [
 
 // Gallery items — span field controls row height in the CSS grid
 export const galleryItems = [
-  { id: 1, image: 'https://images.unsplash.com/photo-1497935586351-b67a49e012bf?w=800&q=80&auto=format&fit=crop', category: 'Latte Art',     span: 2 },
-  { id: 2, image: 'https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04?w=800&q=80&auto=format&fit=crop', category: 'Espresso',      span: 1 },
-  { id: 3, image: 'https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=800&q=80&auto=format&fit=crop', category: 'Coffee Beans',  span: 1 },
-  { id: 4, image: 'https://images.unsplash.com/photo-1453614512568-c4024d13c247?w=800&q=80&auto=format&fit=crop', category: 'Barista',       span: 1 },
-  { id: 5, image: 'https://images.unsplash.com/photo-1445116572660-236099ec97a0?w=800&q=80&auto=format&fit=crop', category: 'Café Interior',  span: 2 },
-  { id: 6, image: 'https://images.unsplash.com/photo-1572442388796-11668a67e53d?w=800&q=80&auto=format&fit=crop', category: 'Cappuccino',    span: 1 },
-  { id: 7, image: 'https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=800&q=80&auto=format&fit=crop', category: 'Pastries',       span: 1 },
+  { id: 1, image: 'https://images.unsplash.com/photo-1497935586351-b67a49e012bf?w=800&q=80&auto=format&fit=crop', category: 'Latte Art',     title: 'Rosetta Microfoam Pour',    span: 2 },
+  { id: 2, image: 'https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04?w=800&q=80&auto=format&fit=crop', category: 'Espresso',      title: 'Golden Tiger Crema Shot',   span: 1 },
+  { id: 3, image: 'https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=800&q=80&auto=format&fit=crop', category: 'Coffee Beans',  title: 'Highland Ethiopian Yirgacheffe', span: 1 },
+  { id: 4, image: 'https://images.unsplash.com/photo-1453614512568-c4024d13c247?w=800&q=80&auto=format&fit=crop', category: 'Barista',       title: 'Precision Portafilter Tamp', span: 1 },
+  { id: 5, image: 'https://images.unsplash.com/photo-1445116572660-236099ec97a0?w=800&q=80&auto=format&fit=crop', category: 'Café Interior', title: 'Evening Atmosphere & Warmth', span: 2 },
+  { id: 6, image: 'https://images.unsplash.com/photo-1572442388796-11668a67e53d?w=800&q=80&auto=format&fit=crop', category: 'Cappuccino',    title: 'Velveteen Cappuccino Foam',  span: 1 },
+  { id: 7, image: 'https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=800&q=80&auto=format&fit=crop', category: 'Pastries',      title: 'Flaky French Butter Croissant', span: 1 },
 ];
 
 // Testimonials
@@ -395,7 +397,7 @@ export const allServices = [
     title: 'Custom Birthday & Event Cakes',
     subtitle: 'Artisanal Bakery',
     description: 'Handcrafted celebratory cakes and custom dessert tables baked daily by our master French-trained pastry chefs.',
-    image: 'https://images.unsplash.com/photo-1535141192574-5d4897c13136?w=600&q=80&auto=format&fit=crop',
+    image: 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=600&q=80&auto=format&fit=crop',
   },
   {
     id: 4,
@@ -503,13 +505,13 @@ export const faqItems = [
     id: 2,
     category: 'Reservations & Orders',
     question: "How do I make a table reservation for dining or events?",
-    answer: "You can book instantly online through our Reservation page, select your preferred date, time slot, and guest count. We confirm within moments and hold your table for up to 20 minutes past the booking time.",
+    answer: "You can book instantly online through our Reservation page, select your preferred date, time slot, and guest count. You will get a booking reference right away, our team confirms by phone or email, and we hold your table for up to 20 minutes past the booking time.",
   },
   {
     id: 3,
     category: 'Reservations & Orders',
     question: "Can I order coffee and pastries online for pickup or delivery?",
-    answer: "Yes! You can explore our menu online and order for speedy counter pickup or delivery through our partner services, ensuring your coffee arrives at peak temperature and freshness.",
+    answer: "Online ordering is launching soon. Until then, browse our menu online and call us on +977 01-5522334 to arrange a takeaway order.",
   },
   {
     id: 4,
