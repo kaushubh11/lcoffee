@@ -45,7 +45,7 @@ const GalleryTile = ({ item, index, onOpen, setTileRef }) => (
       >
         <div className="flex items-center gap-2">
           <span className="w-3 h-0.5 bg-[#C5A880]" aria-hidden="true" />
-          <span className="font-jakarta font-semibold text-[#F5F1E8] text-[10px] sm:text-xs tracking-[0.15em] uppercase">
+          <span className="font-jakarta font-semibold text-[#F5F1E8] text-xs tracking-[0.15em] uppercase">
             {item.category}
           </span>
         </div>

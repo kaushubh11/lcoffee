@@ -35,7 +35,7 @@ const BookingCTA = () => (
         {/* BOOK A TABLE → /reservation */}
         <Link to="/reservation"
           className="inline-flex items-center px-10 py-4 bg-[#C5A880] text-[#121212]
-                     font-jakarta font-bold text-[10px] tracking-[0.2em] uppercase
+                     font-jakarta font-bold text-xs tracking-[0.2em] uppercase
                      transition-all duration-300 hover:bg-[#D4A373] hover:shadow-xl hover:shadow-[#C5A880]/20
                      focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A880]
                      focus-visible:ring-offset-2 focus-visible:ring-offset-[#121212]">

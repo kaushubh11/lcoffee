@@ -24,7 +24,7 @@ const BlogPostPage = () => {
         </p>
         <Link
           to="/blog"
-          className="inline-flex items-center gap-2 text-[#121212] bg-[#C5A880] hover:bg-[#D4A373] font-jakarta font-semibold text-[10px] tracking-[0.18em] uppercase px-7 py-3.5 transition-all duration-300"
+          className="inline-flex items-center gap-2 text-[#121212] bg-[#C5A880] hover:bg-[#D4A373] font-jakarta font-semibold text-xs tracking-[0.18em] uppercase px-7 py-3.5 transition-all duration-300"
         >
           <ArrowLeft size={14} aria-hidden="true" /> BACK TO BLOG
         </Link>
@@ -150,7 +150,7 @@ const BlogPostPage = () => {
                 className="group p-5 bg-[#181818] border border-[#2A2A2A] hover:border-[#C5A880]/50 transition-all duration-300 flex flex-col justify-between"
               >
                 <div>
-                  <span className="text-[#C5A880] font-jakarta text-[10px] tracking-wider uppercase font-semibold">
+                  <span className="text-[#C5A880] font-jakarta text-xs tracking-wider uppercase font-semibold">
                     {related.category}
                   </span>
                   <h3 className="font-playfair text-[#F5F1E8] text-base font-semibold mt-1 group-hover:text-[#C5A880] transition-colors duration-200">

@@ -253,7 +253,7 @@ const GalleryLightbox = ({
             <div>
               <div className="flex items-center gap-2 mb-1">
                 <span className="w-3.5 h-0.5 bg-[#C5A880]" aria-hidden="true" />
-                <span className="font-jakarta text-[#C5A880] text-[10px] font-bold tracking-[0.16em] uppercase">
+                <span className="font-jakarta text-[#C5A880] text-xs font-bold tracking-[0.16em] uppercase">
                   {currentItem.category || 'Specialty Coffee'}
                 </span>
               </div>

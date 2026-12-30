@@ -32,7 +32,7 @@ const PopularMenu = () => {
           className="mt-12 text-center">
           <Link to="/menu"
             className="inline-flex items-center px-8 py-3.5 border border-[#C5A880] text-[#C5A880]
-                       text-[10px] font-jakarta font-bold tracking-[0.18em] uppercase
+                       text-xs font-jakarta font-bold tracking-[0.18em] uppercase
                        transition-all duration-300 hover:bg-[#C5A880] hover:text-[#121212]
                        focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A880]">
             VIEW FULL MENU

@@ -51,10 +51,10 @@ const HistoryPage = () => {
                 <p className="font-playfair italic text-[#F5F1E8] text-xs sm:text-sm leading-relaxed mb-2">
                   "Coffee is not merely roasted; it is a living conversation between soil, fire, and community."
                 </p>
-                <p className="font-jakarta text-[#C5A880] text-[11px] font-bold uppercase tracking-wider">
+                <p className="font-jakarta text-[#C5A880] text-xs font-bold uppercase tracking-wider">
                   Dante J. Castaneda
                 </p>
-                <p className="font-jakarta text-[#A5A5A5] text-[10px]">
+                <p className="font-jakarta text-[#A5A5A5] text-xs">
                   Founder &amp; Head Roaster
                 </p>
               </div>
@@ -95,7 +95,7 @@ const HistoryPage = () => {
                         <Icon size={14} />
                       </div>
                       <p className="font-playfair font-bold text-[#F5F1E8] text-sm">{m.label}</p>
-                      <p className="font-jakarta text-[#A5A5A5] text-[10px] leading-tight mt-0.5">{m.desc}</p>
+                      <p className="font-jakarta text-[#A5A5A5] text-xs leading-tight mt-0.5">{m.desc}</p>
                     </div>
                   );
                 })}
@@ -146,7 +146,7 @@ const HistoryPage = () => {
                       <p className="font-jakarta font-light text-[#A5A5A5] text-xs sm:text-sm leading-relaxed mb-3">
                         {item.description}
                       </p>
-                      <span className="inline-block bg-[#202020] text-[#C5A880] border border-[#C5A880]/30 px-3 py-1 font-jakarta text-[10px] uppercase tracking-wider">
+                      <span className="inline-block bg-[#202020] text-[#C5A880] border border-[#C5A880]/30 px-3 py-1 font-jakarta text-xs uppercase tracking-wider">
                         {item.highlight}
                       </span>
                     </div>
@@ -167,7 +167,7 @@ const HistoryPage = () => {
                           className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                         />
                         <div className="absolute inset-0 bg-[#121212]/30 group-hover:bg-[#121212]/10 transition-colors" />
-                        <span className="absolute top-3 left-3 bg-[#181818]/90 text-[#F5F1E8] border border-[#2A2A2A] px-2.5 py-1 text-[11px] font-playfair font-bold">
+                        <span className="absolute top-3 left-3 bg-[#181818]/90 text-[#F5F1E8] border border-[#2A2A2A] px-2.5 py-1 text-xs font-playfair font-bold">
                           {item.year}
                         </span>
                       </div>

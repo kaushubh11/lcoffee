@@ -65,10 +65,10 @@ const QuoteCard = ({ quote }) => (
         className="w-10 h-10 rounded-full object-cover object-center border border-[#2A2A2A] flex-shrink-0"
       />
       <div>
-        <p className="font-jakarta font-semibold text-[#F5F1E8] text-[11px] tracking-wide">
+        <p className="font-jakarta font-semibold text-[#F5F1E8] text-xs tracking-wide">
           {quote.author}
         </p>
-        <p className="font-jakarta text-[#A5A5A5] text-[10px] mt-0.5">
+        <p className="font-jakarta text-[#A5A5A5] text-xs mt-0.5">
           {quote.role}
         </p>
       </div>
@@ -190,7 +190,7 @@ const About = () => {
                   <p className="font-playfair font-bold text-[#C5A880] text-2xl sm:text-3xl leading-none mb-1">
                     {stat.value}
                   </p>
-                  <p className="font-jakarta text-[#A5A5A5] text-[10px] tracking-[0.08em] uppercase leading-snug whitespace-pre-line">
+                  <p className="font-jakarta text-[#A5A5A5] text-xs tracking-[0.08em] uppercase leading-snug whitespace-pre-line">
                     {stat.label}
                   </p>
                 </div>
@@ -208,7 +208,7 @@ const About = () => {
                 to="/about"
                 className="
                   inline-flex items-center gap-3
-                  text-[#C5A880] font-jakarta font-semibold text-[10px] tracking-[0.2em] uppercase
+                  text-[#C5A880] font-jakarta font-semibold text-xs tracking-[0.2em] uppercase
                   group transition-all duration-300 hover:gap-4
                   focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A880]
                   focus-visible:ring-offset-2 focus-visible:ring-offset-[#121212]

@@ -47,7 +47,7 @@ const BlogCard = ({ post, onMaximize }) => (
 
       {/* Maximize hover badge indicator */}
       <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">
-        <span className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#121212]/80 backdrop-blur-sm border border-[#C5A880]/60 text-[#C5A880] text-[10px] font-jakarta font-semibold tracking-widest uppercase">
+        <span className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#121212]/80 backdrop-blur-sm border border-[#C5A880]/60 text-[#C5A880] text-xs font-jakarta font-semibold tracking-widest uppercase">
           <Maximize2 size={12} aria-hidden="true" /> Click to Maximize
         </span>
       </div>
@@ -62,11 +62,11 @@ const BlogCard = ({ post, onMaximize }) => (
     <div className="relative flex flex-col flex-1 p-6">
       {/* Date & Comments Row */}
       <div className="flex items-center gap-4 mb-3.5">
-        <span className="flex items-center gap-1.5 text-[#A5A5A5] font-jakarta text-[11px]">
+        <span className="flex items-center gap-1.5 text-[#A5A5A5] font-jakarta text-xs">
           <Calendar size={12} className="text-[#C5A880]" aria-hidden="true" />
           {post.date}
         </span>
-        <span className="flex items-center gap-1.5 text-[#A5A5A5] font-jakarta text-[11px]">
+        <span className="flex items-center gap-1.5 text-[#A5A5A5] font-jakarta text-xs">
           <MessageCircle size={12} aria-hidden="true" />
           {post.comments} Comments
         </span>
@@ -91,7 +91,7 @@ const BlogCard = ({ post, onMaximize }) => (
         <button
           type="button"
           onClick={() => onMaximize(post)}
-          className="inline-flex items-center gap-2 text-[#C5A880] font-jakarta font-semibold text-[10px] tracking-[0.18em] uppercase transition-all duration-300 group-hover:gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A880]"
+          className="inline-flex items-center gap-2 text-[#C5A880] font-jakarta font-semibold text-xs tracking-[0.18em] uppercase transition-all duration-300 group-hover:gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A880]"
           aria-label={`Learn more and maximize ${post.title}`}
         >
           <span>LEARN MORE</span>
@@ -100,7 +100,7 @@ const BlogCard = ({ post, onMaximize }) => (
 
         <Link
           to={`/blog/${post.slug}`}
-          className="text-[#A5A5A5]/60 hover:text-[#C5A880] text-[10px] font-jakarta tracking-wider transition-colors duration-200"
+          className="text-[#A5A5A5]/60 hover:text-[#C5A880] text-xs font-jakarta tracking-wider transition-colors duration-200"
           title="Direct page URL"
         >
           Direct Link

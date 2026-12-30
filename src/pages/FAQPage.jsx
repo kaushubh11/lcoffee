@@ -97,7 +97,7 @@ const FAQPage = () => {
                       >
                         <div className="px-5 pb-6 sm:px-6 sm:pb-7 text-xs sm:text-sm font-jakarta font-light text-[#A5A5A5] leading-relaxed border-t border-[#2A2A2A]/60 pt-4 ml-7 sm:ml-8">
                           <p>{item.answer}</p>
-                          <span className="inline-block mt-3 text-[10px] text-[#C5A880] font-semibold uppercase tracking-wider">
+                          <span className="inline-block mt-3 text-xs text-[#C5A880] font-semibold uppercase tracking-wider">
                             Category: {item.category}
                           </span>
                         </div>
@@ -112,7 +112,7 @@ const FAQPage = () => {
           {/* Need More Assistance Banner */}
           <div className="mt-16 p-8 bg-[#181818] border border-[#2A2A2A] text-center flex flex-col sm:flex-row items-center justify-between gap-6">
             <div className="text-left">
-              <span className="text-[#C5A880] font-jakarta text-[10px] tracking-widest uppercase font-semibold">
+              <span className="text-[#C5A880] font-jakarta text-xs tracking-widest uppercase font-semibold">
                 CAN'T FIND WHAT YOU ARE LOOKING FOR?
               </span>
               <h3 className="font-playfair font-bold text-[#F5F1E8] text-xl mt-1">
@@ -126,14 +126,14 @@ const FAQPage = () => {
             <div className="flex flex-wrap items-center gap-3">
               <Link
                 to="/contact"
-                className="inline-flex items-center gap-2 px-6 py-3 bg-[#C5A880] text-[#121212] font-jakarta font-bold text-[10px] tracking-widest uppercase hover:bg-[#D4A373] transition-colors"
+                className="inline-flex items-center gap-2 px-6 py-3 bg-[#C5A880] text-[#121212] font-jakarta font-bold text-xs tracking-widest uppercase hover:bg-[#D4A373] transition-colors"
               >
                 <MessageSquare size={13} />
                 <span>CONTACT US</span>
               </Link>
               <a
                 href="tel:+97715522334"
-                className="inline-flex items-center gap-2 px-6 py-3 border border-[#2A2A2A] text-[#F5F1E8] font-jakarta font-semibold text-[10px] tracking-widest uppercase hover:border-[#C5A880] hover:text-[#C5A880] transition-colors"
+                className="inline-flex items-center gap-2 px-6 py-3 border border-[#2A2A2A] text-[#F5F1E8] font-jakarta font-semibold text-xs tracking-widest uppercase hover:border-[#C5A880] hover:text-[#C5A880] transition-colors"
               >
                 <Phone size={13} />
                 <span>+977 01-5522334</span>

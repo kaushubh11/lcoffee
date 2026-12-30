@@ -96,7 +96,7 @@ const BlogModal = ({ post, onClose, onSelectPost }) => {
               <span className="bg-[#C5A880] text-[#121212] font-jakarta font-bold text-[9px] tracking-[0.18em] uppercase px-2.5 py-1">
                 {post.category}
               </span>
-              <span className="hidden sm:inline-flex items-center gap-1.5 text-[#A5A5A5] font-jakarta text-[11px]">
+              <span className="hidden sm:inline-flex items-center gap-1.5 text-[#A5A5A5] font-jakarta text-xs">
                 <Clock size={12} className="text-[#C5A880]" aria-hidden="true" /> 4 min read
               </span>
             </div>
@@ -105,7 +105,7 @@ const BlogModal = ({ post, onClose, onSelectPost }) => {
               <Link
                 to={`/blog/${post.slug}`}
                 onClick={onClose}
-                className="hidden sm:inline-flex items-center gap-1.5 text-[10px] font-jakarta font-semibold tracking-[0.14em] uppercase text-[#A5A5A5] hover:text-[#C5A880] transition-colors duration-200 px-2.5 py-1.5 border border-[#2A2A2A] hover:border-[#C5A880]/40"
+                className="hidden sm:inline-flex items-center gap-1.5 text-xs font-jakarta font-semibold tracking-[0.14em] uppercase text-[#A5A5A5] hover:text-[#C5A880] transition-colors duration-200 px-2.5 py-1.5 border border-[#2A2A2A] hover:border-[#C5A880]/40"
                 title="Open in dedicated page"
               >
                 <span>Full Page</span>
@@ -137,7 +137,7 @@ const BlogModal = ({ post, onClose, onSelectPost }) => {
               <div className="absolute inset-0 bg-gradient-to-t from-[#181818] via-[#181818]/50 to-transparent" />
 
               <div className="absolute bottom-4 left-5 right-5 sm:bottom-6 sm:left-8 sm:right-8">
-                <div className="flex items-center gap-4 text-[#C5A880] text-[11px] font-jakarta tracking-wider uppercase mb-2">
+                <div className="flex items-center gap-4 text-[#C5A880] text-xs font-jakarta tracking-wider uppercase mb-2">
                   <span className="flex items-center gap-1.5">
                     <Calendar size={12} aria-hidden="true" /> {post.date}
                   </span>
@@ -200,7 +200,7 @@ const BlogModal = ({ post, onClose, onSelectPost }) => {
                 <button
                   type="button"
                   onClick={onClose}
-                  className="w-full sm:w-auto px-6 py-2.5 bg-[#C5A880] text-[#121212] font-jakarta font-bold text-[10px] tracking-[0.18em] uppercase hover:bg-[#D4A373] transition-colors duration-200 text-center"
+                  className="w-full sm:w-auto px-6 py-2.5 bg-[#C5A880] text-[#121212] font-jakarta font-bold text-xs tracking-[0.18em] uppercase hover:bg-[#D4A373] transition-colors duration-200 text-center"
                 >
                   Close Article
                 </button>

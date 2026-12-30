@@ -120,7 +120,7 @@ const ServicesPage = () => {
 
                   {/* Body Content */}
                   <div className="p-6 sm:p-7 flex flex-col flex-1">
-                    <span className="text-[#C5A880] font-jakarta text-[10px] tracking-[0.16em] uppercase font-semibold mb-2">
+                    <span className="text-[#C5A880] font-jakarta text-xs tracking-[0.16em] uppercase font-semibold mb-2">
                       {service.subtitle}
                     </span>
                     <h3 className="font-playfair font-semibold text-[#F5F1E8] text-xl mb-3 group-hover:text-[#C5A880] transition-colors duration-200">
@@ -132,7 +132,7 @@ const ServicesPage = () => {
 
                     <Link
                       to="/reservation"
-                      className="inline-flex items-center gap-2 text-[#C5A880] font-jakarta font-semibold text-[10px] tracking-[0.18em] uppercase transition-all duration-300 group-hover:gap-3"
+                      className="inline-flex items-center gap-2 text-[#C5A880] font-jakarta font-semibold text-xs tracking-[0.18em] uppercase transition-all duration-300 group-hover:gap-3"
                     >
                       <span>BOOK THIS SERVICE</span>
                       <ArrowRight size={13} aria-hidden="true" />

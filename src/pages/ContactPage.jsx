@@ -127,7 +127,7 @@ const ContactPage = () => {
                     Thank you for reaching out. We'll get back to you within 24 hours.
                   </p>
                   <button onClick={() => setSuccess(false)}
-                    className="mt-8 text-[#C5A880] font-jakarta text-[10px] tracking-[0.15em] uppercase border border-[#C5A880] px-6 py-2.5
+                    className="mt-8 text-[#C5A880] font-jakarta text-xs tracking-[0.15em] uppercase border border-[#C5A880] px-6 py-2.5
                                hover:bg-[#C5A880] hover:text-[#121212] transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A880]">
                     SEND ANOTHER
                   </button>

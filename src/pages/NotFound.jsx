@@ -50,7 +50,7 @@ const NotFound = () => (
       <Link
         to="/"
         className="inline-flex items-center px-8 py-3.5 bg-[#C5A880] text-[#121212]
-                   font-jakarta font-bold text-[10px] tracking-[0.2em] uppercase
+                   font-jakarta font-bold text-xs tracking-[0.2em] uppercase
                    transition-all duration-300 hover:bg-[#D4A373]
                    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A880]"
       >
