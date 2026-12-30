@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ChevronLeft, ChevronRight, Star } from 'lucide-react';
-import { testimonials } from '../data/coffeeData';
+import { useContent } from '../context/ContentContext';
 import { viewport } from '../utils/animations';
 
 const AUTOPLAY_MS = 5000;
@@ -41,6 +41,7 @@ const TestimonialCard = ({ testimonial }) => (
 );
 
 const Testimonials = () => {
+  const { testimonials } = useContent();
   const [index,  setIndex]  = useState(0);
   const [dir,    setDir]    = useState(1);
   const [paused, setPaused] = useState(false);
@@ -58,7 +59,9 @@ const Testimonials = () => {
     return () => clearInterval(t);
   }, [paused, total]);
 
-  const visible = [testimonials[index % total], testimonials[(index + 1) % total]];
+  const visible = total > 1 ? [testimonials[index % total], testimonials[(index + 1) % total]] : testimonials;
+
+  if (!total) return null;
 
   return (
     <section id="testimonials" className="bg-[#121212] py-20 lg:py-28" aria-labelledby="testimonials-heading" aria-roledescription="carousel">
@@ -90,7 +93,11 @@ const Testimonials = () => {
           <AnimatePresence mode="wait" custom={dir}>
             <motion.div key={index} custom={dir} variants={cardVariants} initial="enter" animate="center" exit="exit"
               className="grid grid-cols-1 md:grid-cols-2 gap-5">
-              {visible.map(t => <TestimonialCard key={t.id} testimonial={t} />)}
+              {visible.map((t, i) => (
+                <div key={t.id} className={i === 1 ? 'hidden md:block h-full' : 'block h-full'}>
+                  <TestimonialCard testimonial={t} />
+                </div>
+              ))}
             </motion.div>
           </AnimatePresence>
         </div>

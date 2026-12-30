@@ -2,9 +2,10 @@ import React from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowLeft, Calendar, MessageCircle, Clock, ArrowRight } from 'lucide-react';
-import { blogPosts } from '../data/coffeeData';
+import { useContent } from '../context/ContentContext';
 
 const BlogPostPage = () => {
+  const { blogPosts } = useContent();
   const { slug } = useParams();
   const post = blogPosts.find((p) => p.slug === slug);
 

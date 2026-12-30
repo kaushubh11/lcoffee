@@ -2,7 +2,7 @@ import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, Calendar, MessageCircle, Clock, ChevronLeft, ChevronRight, ExternalLink } from 'lucide-react';
-import { blogPosts } from '../data/coffeeData';
+import { useContent } from '../context/ContentContext';
 
 const backdropVariants = {
   hidden: { opacity: 0 },
@@ -36,6 +36,7 @@ const paragraphVariants = {
 };
 
 const BlogModal = ({ post, onClose, onSelectPost }) => {
+  const { blogPosts } = useContent();
   // Lock body scroll while modal is open
   useEffect(() => {
     if (!post) return;

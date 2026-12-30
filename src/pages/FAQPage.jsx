@@ -4,11 +4,12 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Plus, Minus, HelpCircle, Phone, MessageSquare } from 'lucide-react';
 import PageHero from '../components/PageHero';
 import BookingCTA from '../components/BookingCTA';
-import { faqItems } from '../data/coffeeData';
+import { useContent } from '../context/ContentContext';
 import { fadeUp, viewport } from '../utils/animations';
 
 const FAQPage = () => {
-  const [openId, setOpenId] = useState(1); // Default open the first question
+  const { faqItems } = useContent();
+  const [openId, setOpenId] = useState(faqItems[0]?.id); // Default open the first question
 
   const toggleQuestion = (id) => {
     setOpenId((prev) => (prev === id ? null : id));

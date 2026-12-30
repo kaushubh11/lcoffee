@@ -4,7 +4,7 @@ import { motion } from 'framer-motion';
 import { Calendar, MessageCircle, ArrowRight, Maximize2 } from 'lucide-react';
 import PageHero from '../components/PageHero';
 import BlogModal from '../components/BlogModal';
-import { blogPosts } from '../data/coffeeData';
+import { useContent } from '../context/ContentContext';
 import { staggerContainer } from '../utils/animations';
 
 const cardVariant = {
@@ -111,6 +111,7 @@ const BlogCard = ({ post, onMaximize }) => (
 );
 
 const BlogPage = () => {
+  const { blogPosts } = useContent();
   const [selectedPost, setSelectedPost] = useState(null);
 
   return (
