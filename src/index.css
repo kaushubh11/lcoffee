@@ -7,6 +7,7 @@
 /* Design tokens as CSS custom properties.
    Referenced directly with var() where Tailwind classes don't reach. */
 :root {
+  color-scheme: dark; /* native date pickers, selects and scrollbars */
   --color-matte-black:   #121212;
   --color-charcoal:      #181818;
   --color-secondary:     #202020;

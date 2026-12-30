@@ -285,6 +285,10 @@ const Navbar = () => {
                                   <Link
                                     key={child.label}
                                     to={child.to}
+                                    onClick={() => {
+                                      setIsOpen(false);
+                                      setMobilePages(false);
+                                    }}
                                     className={`flex py-2.5 border-b border-[#2A2A2A] last:border-b-0 font-jakarta text-[10px] tracking-[0.12em] uppercase transition-colors duration-200 focus-visible:outline-none
                                       ${isChildActive ? 'text-[#C5A880] font-semibold' : 'text-[#A5A5A5] hover:text-[#C5A880]'}`}
                                   >
@@ -304,6 +308,7 @@ const Navbar = () => {
                       <NavLink
                         to={link.to}
                         end={link.to === '/'}
+                        onClick={() => setIsOpen(false)}
                         className={({ isActive }) =>
                           `flex py-3 border-b border-[#2A2A2A] font-jakarta text-[11px] tracking-[0.12em] uppercase transition-colors duration-200 focus-visible:outline-none
                            ${isActive ? 'text-[#C5A880]' : 'text-[#F5F1E8]/75 hover:text-[#C5A880]'}`
@@ -320,6 +325,7 @@ const Navbar = () => {
               <div className="px-6 py-6 border-t border-[#2A2A2A]">
                 <Link
                   to="/reservation"
+                  onClick={() => setIsOpen(false)}
                   className="flex items-center justify-center w-full py-3.5 bg-[#C5A880] text-[#121212]
                              font-jakarta font-bold text-[10px] tracking-[0.18em] uppercase
                              hover:bg-[#D4A373] transition-colors duration-300

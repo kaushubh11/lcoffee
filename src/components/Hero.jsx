@@ -59,9 +59,15 @@ const Hero = () => {
     return () => clearInterval(t);
   }, [paused, goNext]);
 
-  // Arrow key navigation
+  // Arrow key navigation (only when not typing in an input/textarea)
   useEffect(() => {
     const onKey = (e) => {
+      if (
+        document.activeElement &&
+        ['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)
+      ) {
+        return;
+      }
       if (e.key === 'ArrowRight') handleManual(goNext);
       if (e.key === 'ArrowLeft')  handleManual(goPrev);
     };
@@ -117,7 +123,7 @@ const Hero = () => {
                   >
                     EXPLORE MORE
                   </Link>
-                  {/* GET DELIVERY → /menu */}
+                  {/* VIEW MENU → /menu (delivery is not live yet) */}
                   <Link
                     to="/menu"
                     className="inline-flex items-center px-6 sm:px-8 py-3 sm:py-3.5 border border-[#F5F1E8]/40 text-[#F5F1E8]
@@ -125,7 +131,7 @@ const Hero = () => {
                                transition-all duration-300 hover:border-[#C5A880] hover:text-[#C5A880]
                                focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A880]"
                   >
-                    GET DELIVERY
+                    VIEW MENU
                   </Link>
                 </motion.div>
               </motion.div>

@@ -3,13 +3,10 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { MapPin, Phone, Mail, Share2, Rss, Link as LinkIcon, Play } from 'lucide-react';
 import { footerGallery } from '../data/coffeeData';
+import { hoursSummary } from '../../shared/booking';
 import { fadeUp, staggerContainer, viewport } from '../utils/animations';
 
-const hours = [
-  { days: 'Monday – Friday', time: '08:00 AM – 08:00 PM' },
-  { days: 'Saturday',        time: '09:00 AM – 09:00 PM' },
-  { days: 'Sunday',          time: '09:00 AM – 06:00 PM' },
-];
+const hours = hoursSummary();
 
 // Social links — open in a new tab for safety
 const socialLinks = [
