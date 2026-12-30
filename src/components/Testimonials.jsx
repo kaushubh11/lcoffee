@@ -29,7 +29,7 @@ const TestimonialCard = ({ testimonial }) => (
       </blockquote>
     </div>
     <div className="flex items-center gap-4 pt-5 border-t border-[#2A2A2A]">
-      <img src={testimonial.avatar} alt={`Portrait of ${testimonial.name}`} width={44} height={44}
+      <img src={testimonial.avatar} draggable={false} alt={`Portrait of ${testimonial.name}`} width={44} height={44}
         loading="lazy" decoding="async"
         className="w-11 h-11 rounded-full object-cover object-center border border-[#2A2A2A] flex-shrink-0" />
       <div>
@@ -92,7 +92,9 @@ const Testimonials = () => {
         <div className="overflow-hidden" aria-live="polite" aria-atomic="true">
           <AnimatePresence mode="wait" custom={dir}>
             <motion.div key={index} custom={dir} variants={cardVariants} initial="enter" animate="center" exit="exit"
-              className="grid grid-cols-1 md:grid-cols-2 gap-5">
+              drag="x" dragConstraints={{ left: 0, right: 0 }} dragElastic={0.25} dragSnapToOrigin
+              onDragEnd={(_e, { offset }) => { if (offset.x < -70) goNext(); else if (offset.x > 70) goPrev(); }}
+              className="cursor-grab active:cursor-grabbing select-none grid grid-cols-1 md:grid-cols-2 gap-5">
               {visible.map((t, i) => (
                 <div key={t.id} className={i === 1 ? 'hidden md:block h-full' : 'block h-full'}>
                   <TestimonialCard testimonial={t} />

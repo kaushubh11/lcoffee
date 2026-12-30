@@ -1,22 +1,27 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { viewport } from '../utils/animations';
+
+// Header photo for each section, by the first part of the address
+const photo = (id) => `https://images.unsplash.com/photo-${id}?w=1600&q=70&auto=format&fit=crop`;
+const DEFAULT_PHOTO = photo('1501339847302-ac426a4a7cbb');
+const PHOTOS = {
+  menu: photo('1495474472287-4d71bcdd2085'),
+  about: photo('1442512595331-e89e73853f31'),
+  history: photo('1442512595331-e89e73853f31'),
+  blog: photo('1509042239860-f550ce710b93'),
+};
 
 // Reusable inner-page header banner.
 // All route-based pages (except Home) use this to display their title
 // with a consistent dark background and optional breadcrumb trail.
-const PageHero = ({ label, heading, breadcrumb }) => (
-  <section className="relative bg-[#181818] border-b border-[#2A2A2A] pt-32 pb-14 lg:pt-40 lg:pb-20">
-    {/* Subtle dot texture — same technique as the About section */}
-    <div
-      className="absolute inset-0 opacity-[0.03] pointer-events-none"
-      style={{
-        backgroundImage: 'radial-gradient(circle, #C5A880 1px, transparent 1px)',
-        backgroundSize: '40px 40px',
-      }}
-      aria-hidden="true"
-    />
+const PageHero = ({ label, heading, breadcrumb }) => {
+  const section = useLocation().pathname.split('/')[1].split('-')[0];
+  return (
+  <section className="relative overflow-hidden bg-[#181818] border-b border-[#2A2A2A] pt-32 pb-14 lg:pt-40 lg:pb-20">
+    <motion.img src={PHOTOS[section] ?? DEFAULT_PHOTO} alt="" initial={{ scale: 1.08 }} animate={{ scale: 1 }} transition={{ duration: 1.6, ease: 'easeOut' }}
+      className="absolute inset-0 w-full h-full object-cover" />
+    <div className="absolute inset-0 bg-gradient-to-t from-matte-black via-matte-black/80 to-matte-black/65" aria-hidden="true" />
 
     <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
       <motion.p
@@ -45,7 +50,7 @@ const PageHero = ({ label, heading, breadcrumb }) => (
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.6, delay: 0.2 }}
-          className="flex items-center justify-center gap-2 mt-5 text-[#A5A5A5] text-xs font-jakarta"
+          className="flex items-center justify-center gap-2 mt-5 text-[#D0D0D0] text-sm font-jakarta"
           aria-label="Breadcrumb"
         >
           <Link to="/" className="hover:text-[#C5A880] transition-colors duration-200 focus-visible:text-[#C5A880]">
@@ -67,6 +72,7 @@ const PageHero = ({ label, heading, breadcrumb }) => (
       )}
     </div>
   </section>
-);
+  );
+};
 
 export default PageHero;

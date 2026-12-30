@@ -5,6 +5,12 @@ import { UtensilsCrossed, Coffee, ShoppingBag, ArrowRight } from 'lucide-react';
 import { services } from '../data/coffeeData';
 import { fadeUp, staggerContainer, viewport } from '../utils/animations';
 
+const photo = (id) => `https://images.unsplash.com/photo-${id}?w=700&q=75&auto=format&fit=crop`;
+const photos = {
+  UtensilsCrossed: photo('1541519227354-08fa5d50c44d'),
+  Coffee: photo('1509042239860-f550ce710b93'),
+  ShoppingBag: photo('1555507036-ab1f4038808a'),
+};
 const iconMap = { UtensilsCrossed, Coffee, ShoppingBag };
 
 const cardVariant = {
@@ -16,29 +22,31 @@ const ServiceCard = ({ service }) => {
   const Icon = iconMap[service.icon];
 
   return (
-    <motion.div variants={cardVariant} whileHover={{ y: -6, scale: 1.03 }}
-      transition={{ type: 'spring', stiffness: 300, damping: 20 }}>
+    <motion.div variants={cardVariant}>
       <Link
         to={service.to}
-        className="group relative flex flex-col gap-5 p-7 sm:p-8 h-full
+        className="group relative flex flex-col justify-end gap-4 p-7 sm:p-8 h-full min-h-[24rem] overflow-hidden
                    bg-[#181818] border border-[#2A2A2A]
                    hover:border-[#C5A880]/60 hover:shadow-[0_8px_40px_rgba(197,168,128,0.07)]
                    transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A880]"
         aria-label={`View ${service.title}`}
       >
+        <img src={photos[service.icon]} alt="" loading="lazy" decoding="async"
+          className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+        <div className="absolute inset-0 bg-gradient-to-t from-matte-black via-matte-black/75 to-matte-black/10" aria-hidden="true" />
         <div className="absolute top-0 left-0 h-0.5 w-0 bg-[#C5A880] transition-all duration-500 group-hover:w-full" aria-hidden="true" />
 
-        <div className="w-12 h-12 flex items-center justify-center border border-[#2A2A2A] text-[#C5A880]
-                        transition-all duration-300 group-hover:border-[#C5A880]/50 group-hover:bg-[#C5A880]/5 group-hover:translate-x-1">
+        <div className="relative w-12 h-12 flex items-center justify-center bg-matte-black/80 border border-[#3A3A3A] text-[#C5A880]
+                        transition-all duration-300 group-hover:border-[#C5A880]/50">
           {Icon && <Icon size={22} strokeWidth={1.5} aria-hidden="true" />}
         </div>
 
-        <div className="flex-1">
+        <div className="relative">
           <h3 className="font-playfair font-semibold text-[#F5F1E8] text-xl mb-3 leading-snug">{service.title}</h3>
-          <p className="font-jakarta font-light text-[#A5A5A5] text-sm leading-relaxed">{service.description}</p>
+          <p className="font-jakarta text-[#D0D0D0] text-sm leading-relaxed">{service.description}</p>
         </div>
 
-        <div className="flex items-center gap-2 text-[#C5A880]/60 text-[10px] font-jakarta font-semibold tracking-[0.15em] uppercase
+        <div className="relative flex items-center gap-2 text-[#C5A880] text-xs font-jakarta font-semibold tracking-[0.15em] uppercase
                         transition-all duration-300 group-hover:text-[#C5A880] group-hover:gap-3" aria-hidden="true">
           EXPLORE <ArrowRight size={14} />
         </div>

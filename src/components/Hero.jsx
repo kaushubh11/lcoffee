@@ -1,10 +1,8 @@
-import React, { useState, useEffect, useCallback, useRef } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { Link } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { motion, AnimatePresence, useMotionValue, useReducedMotion, useSpring } from 'framer-motion';
+import { ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react';
 import { heroSlides } from '../data/coffeeData';
-
-const AUTOPLAY_MS = 5500;
 
 // Ken Burns scale runs in CSS so it works even when Framer Motion is reduced
 const contentVariants = {
@@ -12,6 +10,9 @@ const contentVariants = {
   visible: (delay) => ({ opacity: 1, y: 0, transition: { duration: 0.7, delay, ease: [0.25, 0.46, 0.45, 0.94] } }),
   exit:    { opacity: 0, transition: { duration: 0.4 } },
 };
+
+const controlClass = `w-11 h-11 flex items-center justify-center border border-off-white/40 bg-matte-black/40 text-off-white
+  hover:border-coffee-gold hover:text-coffee-gold transition-colors duration-200`;
 
 const SlideBackground = React.memo(({ slide, isActive }) => (
   <div
@@ -40,24 +41,20 @@ const SlideBackground = React.memo(({ slide, isActive }) => (
 const Hero = () => {
   const [current, setCurrent] = useState(0);
   const [paused,  setPaused]  = useState(false);
+  const reduced = useReducedMotion();
+  // Photos drift slightly against the pointer
+  const x = useSpring(useMotionValue(0), { stiffness: 60, damping: 20 });
+  const y = useSpring(useMotionValue(0), { stiffness: 60, damping: 20 });
   const total = heroSlides.length;
 
   const goNext = useCallback(() => setCurrent(c => (c + 1) % total), [total]);
   const goPrev = useCallback(() => setCurrent(c => (c - 1 + total) % total), [total]);
 
-  const handleManual = useCallback((fn) => {
-    setPaused(true);
-    fn();
-  }, []);
-
-  useEffect(() => {
-    if (paused) {
-      const t = setTimeout(() => setPaused(false), AUTOPLAY_MS * 1.5);
-      return () => clearTimeout(t);
-    }
-    const t = setInterval(goNext, AUTOPLAY_MS);
-    return () => clearInterval(t);
-  }, [paused, goNext]);
+  const onPointerMove = (e) => {
+    if (reduced || e.pointerType !== 'mouse') return;
+    x.set((0.5 - e.clientX / window.innerWidth) * 28);
+    y.set((0.5 - e.clientY / window.innerHeight) * 20);
+  };
 
   // Arrow key navigation (only when not typing in an input/textarea)
   useEffect(() => {
@@ -68,27 +65,29 @@ const Hero = () => {
       ) {
         return;
       }
-      if (e.key === 'ArrowRight') handleManual(goNext);
-      if (e.key === 'ArrowLeft')  handleManual(goPrev);
+      if (e.key === 'ArrowRight') goNext();
+      if (e.key === 'ArrowLeft')  goPrev();
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [handleManual, goNext, goPrev]);
+  }, [goNext, goPrev]);
 
   const slide = heroSlides[current];
 
   return (
-    <section
+    <motion.section
       id="home"
-      className="relative h-[100svh] min-h-[560px] overflow-hidden"
+      onPointerMove={onPointerMove}
+      onPanEnd={(_e, { offset }) => { if (Math.abs(offset.x) > 60 && Math.abs(offset.x) > Math.abs(offset.y)) (offset.x < 0 ? goNext : goPrev)(); }}
+      className="relative h-[88svh] min-h-[560px] overflow-hidden touch-pan-y"
       aria-label="Hero carousel"
       aria-roledescription="carousel"
     >
       {/* All backgrounds render simultaneously — only active one is visible.
           This pre-loads the next image so the crossfade is instant. */}
-      {heroSlides.map((s, i) => (
-        <SlideBackground key={s.id} slide={s} isActive={i === current} />
-      ))}
+      <motion.div className="absolute -inset-4" style={{ x, y }}>
+        {heroSlides.map((s, i) => <SlideBackground key={s.id} slide={s} isActive={i === current} />)}
+      </motion.div>
 
       {/* Slide content */}
       <div className="relative z-10 h-full flex items-center">
@@ -97,7 +96,7 @@ const Hero = () => {
             <AnimatePresence mode="wait">
               <motion.div key={current} className="flex flex-col gap-4 sm:gap-5">
                 <motion.p custom={0} variants={contentVariants} initial="hidden" animate="visible" exit="exit"
-                  className="font-playfair italic text-[#C5A880] text-[10px] sm:text-xs tracking-[0.25em] uppercase">
+                  className="font-playfair italic text-[#C5A880] text-xs tracking-[0.25em] uppercase">
                   {slide.label}
                 </motion.p>
 
@@ -117,7 +116,7 @@ const Hero = () => {
                   <Link
                     to="/about"
                     className="inline-flex items-center px-6 sm:px-8 py-3 sm:py-3.5 bg-[#C5A880] text-[#121212]
-                               font-jakarta font-bold text-[10px] tracking-[0.18em] uppercase
+                               font-jakarta font-bold text-xs tracking-[0.18em] uppercase
                                transition-all duration-300 hover:bg-[#D4A373]
                                focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A880]"
                   >
@@ -127,7 +126,7 @@ const Hero = () => {
                   <Link
                     to="/menu"
                     className="inline-flex items-center px-6 sm:px-8 py-3 sm:py-3.5 border border-[#F5F1E8]/40 text-[#F5F1E8]
-                               font-jakarta font-bold text-[10px] tracking-[0.18em] uppercase
+                               font-jakarta font-bold text-xs tracking-[0.18em] uppercase
                                transition-all duration-300 hover:border-[#C5A880] hover:text-[#C5A880]
                                focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A880]"
                   >
@@ -140,34 +139,34 @@ const Hero = () => {
         </div>
       </div>
 
-      {/* Controls */}
-      <div className="absolute bottom-8 right-4 sm:right-8 z-10 flex items-center gap-3">
-        <button type="button" onClick={() => handleManual(goPrev)} aria-label="Previous slide"
-          className="w-10 h-10 flex items-center justify-center border border-[#F5F1E8]/30 text-[#F5F1E8]/70
-                     hover:border-[#C5A880] hover:text-[#C5A880] transition-all duration-200
-                     focus-visible:border-[#C5A880] focus-visible:text-[#C5A880]">
-          <ChevronLeft size={18} aria-hidden="true" />
-        </button>
-        <button type="button" onClick={() => handleManual(goNext)} aria-label="Next slide"
-          className="w-10 h-10 flex items-center justify-center border border-[#F5F1E8]/30 text-[#F5F1E8]/70
-                     hover:border-[#C5A880] hover:text-[#C5A880] transition-all duration-200
-                     focus-visible:border-[#C5A880] focus-visible:text-[#C5A880]">
-          <ChevronRight size={18} aria-hidden="true" />
-        </button>
+      {/* Slide timers double as slide buttons */}
+      <div className="absolute bottom-6 lg:bottom-24 inset-x-0 z-10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
+          <div className="flex gap-2 sm:gap-3" role="group" aria-label="Choose a slide">
+            {heroSlides.map((s, i) => (
+              <button key={s.id} type="button" aria-current={i === current} aria-label={`Go to slide ${i + 1}`} onClick={() => setCurrent(i)}
+                className="group w-12 sm:w-20 h-11 flex items-center">
+                <span className="block w-full h-[3px] bg-off-white/30 group-hover:bg-off-white/50 overflow-hidden transition-colors">
+                  {i === current && (
+                    <span key={current} onAnimationEnd={goNext} style={{ animationPlayState: paused ? 'paused' : 'running' }}
+                      className={`block h-full bg-coffee-gold ${reduced ? '' : 'slide-timer'}`} />
+                  )}
+                </span>
+              </button>
+            ))}
+          </div>
+          <div className="flex gap-2">
+            {!reduced && (
+              <button type="button" onClick={() => setPaused((p) => !p)} aria-label={paused ? 'Play slideshow' : 'Pause slideshow'} className={controlClass}>
+                {paused ? <Play size={16} aria-hidden="true" /> : <Pause size={16} aria-hidden="true" />}
+              </button>
+            )}
+            <button type="button" onClick={goPrev} aria-label="Previous slide" className={controlClass}><ChevronLeft size={18} aria-hidden="true" /></button>
+            <button type="button" onClick={goNext} aria-label="Next slide" className={controlClass}><ChevronRight size={18} aria-hidden="true" /></button>
+          </div>
+        </div>
       </div>
-
-      {/* Dot indicators */}
-      <div className="absolute bottom-8 left-4 sm:left-8 z-10 flex items-center gap-2"
-        role="tablist" aria-label="Slide indicators">
-        {heroSlides.map((_, i) => (
-          <button key={i} type="button" role="tab" aria-selected={i === current} aria-label={`Go to slide ${i + 1}`}
-            onClick={() => handleManual(() => setCurrent(i))}
-            className={`transition-all duration-300 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A880]
-              ${i === current ? 'w-5 h-1.5 bg-[#C5A880]' : 'w-1.5 h-1.5 bg-[#F5F1E8]/40 hover:bg-[#F5F1E8]/70'}`}
-          />
-        ))}
-      </div>
-    </section>
+    </motion.section>
   );
 };
 
